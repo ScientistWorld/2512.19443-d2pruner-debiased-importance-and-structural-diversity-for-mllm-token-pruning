@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: added target-token precision and duplicate-selection penalties to train/test scoring; counted requested selections for token budget; documented checks and runtime concerns. Notes: static validation passed; no score stubs remain."

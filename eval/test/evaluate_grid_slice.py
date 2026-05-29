@@ -118,13 +118,16 @@ def evaluate_predictions(
         hits = []
         recalls = []
         all_component_hits = []
+        target_token_precisions = []
         retain_ratios = []
+        duplicate_selection_rates = []
         selected_bias_priors = []
         for sample_id in sorted(split_ids):
             if sample_id not in by_id:
                 raise KeyError(f"{method} predictions are missing sample_id {sample_id}")
             sample = samples[sample_id]
-            selected = {int(x) for x in by_id[sample_id]["selected_indices"]}
+            raw_selected = [int(x) for x in by_id[sample_id]["selected_indices"]]
+            selected = set(raw_selected)
             target = {int(x) for x in sample["object_indices"]}
             components = sample.get("object_components")
             if components:
@@ -142,7 +145,18 @@ def evaluate_predictions(
                 all_component_hits.append(float(len(overlap) == len(target)))
 
             token_count = int(sample["height"]) * int(sample["width"])
-            retain_ratios.append(len(selected) / token_count)
+            invalid = [idx for idx in raw_selected if idx < 0 or idx >= token_count]
+            if invalid:
+                raise ValueError(
+                    f"{method} predictions for sample_id {sample_id} contain invalid token indices"
+                )
+            retain_ratios.append(len(raw_selected) / token_count)
+            duplicate_selection_rates.append(
+                0.0 if not raw_selected else 1.0 - (len(selected) / len(raw_selected))
+            )
+            target_token_precisions.append(
+                0.0 if not raw_selected else len(selected & target) / len(raw_selected)
+            )
             bias_prior = [float(x) for x in sample["bias_prior"]]
             if selected:
                 selected_bias_priors.append(sum(bias_prior[idx] for idx in selected) / len(selected))
@@ -154,8 +168,10 @@ def evaluate_predictions(
             "hit_rate": sum(hits) / len(hits),
             "object_token_recall": sum(recalls) / len(recalls),
             "all_component_hit_rate": sum(all_component_hits) / len(all_component_hits),
+            "target_token_precision": sum(target_token_precisions) / len(target_token_precisions),
             "retain_ratio": retain_ratio,
             "flops_ratio_est": retain_ratio**2,
+            "duplicate_selection_rate": sum(duplicate_selection_rates) / len(duplicate_selection_rates),
             "selected_bias_prior": sum(selected_bias_priors) / len(selected_bias_priors),
         }
 
