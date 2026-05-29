@@ -19,4 +19,4 @@
 - Raw-attention and diversity-only baselines used the same retained-token/FLOPs budget but reached `object_token_recall=0.467` and `0.461`, respectively.
 
 ## Stop Justification
-- Core claim reached on the reusable synthetic benchmark. Full paper-scale reproduction remains out of scope for this packaged first milestone because it requires multiple 7B-8B MLLMs and broad benchmark harnesses.
+- Completed at milestone `core_claim`.

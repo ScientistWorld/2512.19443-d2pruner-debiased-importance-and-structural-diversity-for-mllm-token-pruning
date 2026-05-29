@@ -1,0 +1,130 @@
+{
+  "paper": {
+    "arxiv_id": "2512.19443",
+    "title": "D2Pruner: Debiased Importance and Structural Diversity for MLLM Token Pruning",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.044,
+    "total_cpu_hours_used": 0.044,
+    "gpu_budget": 30,
+    "duration_sec": 1014.1,
+    "cost_usd": null,
+    "input_tokens": 4317915,
+    "output_tokens": 31770,
+    "cached_input_tokens": 4005632,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 4317915,
+    "num_turns": 101,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 724.9619152545929,
+      "building": 0.10193061828613281,
+      "installing": 0.8115530014038086,
+      "waiting": 178.2553837299347
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780036803.6532953,
+      "finished_at": 1780037817.7291732,
+      "duration_sec": 1014.1,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.044,
+      "time_breakdown": {
+        "working": 724.9619152545929,
+        "building": 0.10193061828613281,
+        "installing": 0.8115530014038086,
+        "waiting": 178.2553837299347
+      },
+      "cost_usd": null,
+      "input_tokens": 4317915,
+      "output_tokens": 31770,
+      "cached_input_tokens": 4005632,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 4317915,
+      "num_turns": 101,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 77,
+        "file_edit": 24
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "6c968cab-cbe",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "ede201e3",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 120.1,
+          "submitted_at": 1780037223.7558708,
+          "started_at": 1780037230.056442,
+          "completed_at": 1780037350.1785254
+        },
+        {
+          "run_id": "7f4af39d-fc5",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "13b9db7b",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 36.7,
+          "submitted_at": 1780037672.2760127,
+          "started_at": 1780037674.0377002,
+          "completed_at": 1780037710.718236
+        }
+      ],
+      "progress_log": "### [2026-05-29 06:46] - none\n- Read the paper and identified D2Pruner's core computation: debiased relative attention, hybrid semantic/spatial graph construction, and pivot-based MIS-style selection.\n- Implemented the method core, baselines, synthetic localization benchmark, evaluator, scripts, and initial scoring reference.\n- Static validation passes; a compute job is being submitted to verify end-to-end execution before claiming `method_runs`.\n\n### [2026-05-29 06:52] - method_runs\n- CPU test job executed D2Pruner end-to-end and wrote prediction artifacts plus `scoring/scores.json`.\n- The job failed only because a DI-only diagnostic prediction was included in the score schema; default reproduction is being corrected to score only reference-listed methods.\n\n### [2026-05-29 06:56] - core_claim\n- Corrected CPU test job completed with `python validate.py --compare` passing.\n- D2Pruner retained 10.07% of tokens and achieved `hit_rate=1.000` and `object_token_recall=1.000` on the synthetic localization benchmark.\n- Raw-attention and diversity-only baselines used the same retained-token/FLOPs budget but reached `object_token_recall=0.467` and `0.461`, respectively."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
