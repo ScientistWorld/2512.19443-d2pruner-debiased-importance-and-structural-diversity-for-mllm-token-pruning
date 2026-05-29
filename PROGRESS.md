@@ -30,6 +30,8 @@ The packaged environment reaches `core_claim`. A periphery-bias extension has be
 
 The full paper evaluation uses multiple 7B-8B MLLMs and many benchmark suites. This reproduction uses a controlled substitute benchmark for the first milestone and documents the scale/data deviation. The first job's only hard failure was a scoring-schema mismatch, not an algorithm runtime error; the corrected job passed validation.
 
+The first periphery-bias extension passed validation, but the split was not stringent enough because target components could be sampled near the biased periphery. The generator now keeps periphery-bias targets away from the image border so raw-attention pruning is tested against the intended failure mode.
+
 ## Deviations from Paper
 
 - Paper: evaluates on LLaVA-1.5-7B, LLaVA-NeXT-7B, Qwen2.5-VL-7B, and InternVL-2.5-8B across general understanding and RefCOCO-family localization benchmarks.

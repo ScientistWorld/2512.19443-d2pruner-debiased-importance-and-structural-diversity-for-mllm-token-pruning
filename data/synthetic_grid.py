@@ -38,12 +38,17 @@ def _place_component(
     width: int,
     occupied: np.ndarray,
     min_gap: int = 3,
+    border_margin: int = 0,
 ) -> tuple[slice, slice]:
     for _ in range(200):
         comp_h = int(rng.integers(2, 5))
         comp_w = int(rng.integers(2, 5))
-        top = int(rng.integers(0, height - comp_h + 1))
-        left = int(rng.integers(0, width - comp_w + 1))
+        top_min = min(border_margin, max(0, height - comp_h))
+        left_min = min(border_margin, max(0, width - comp_w))
+        top_max = max(top_min, height - comp_h - border_margin)
+        left_max = max(left_min, width - comp_w - border_margin)
+        top = int(rng.integers(top_min, top_max + 1))
+        left = int(rng.integers(left_min, left_max + 1))
         r0 = max(0, top - min_gap)
         r1 = min(height, top + comp_h + min_gap)
         c0 = max(0, left - min_gap)
@@ -52,8 +57,12 @@ def _place_component(
             return slice(top, top + comp_h), slice(left, left + comp_w)
     comp_h = int(rng.integers(2, 5))
     comp_w = int(rng.integers(2, 5))
-    top = int(rng.integers(0, height - comp_h + 1))
-    left = int(rng.integers(0, width - comp_w + 1))
+    top_min = min(border_margin, max(0, height - comp_h))
+    left_min = min(border_margin, max(0, width - comp_w))
+    top_max = max(top_min, height - comp_h - border_margin)
+    left_max = max(left_min, width - comp_w - border_margin)
+    top = int(rng.integers(top_min, top_max + 1))
+    left = int(rng.integers(left_min, left_max + 1))
     return slice(top, top + comp_h), slice(left, left + comp_w)
 
 
@@ -66,8 +75,9 @@ def _make_sample(rng: np.random.Generator, height: int, width: int, dim: int, bi
     n = height * width
     mask = np.zeros((height, width), dtype=bool)
     components: list[list[int]] = []
+    border_margin = 5 if bias_mode == "periphery" else 0
     for comp_id in range(3):
-        row_slice, col_slice = _place_component(rng, height, width, mask)
+        row_slice, col_slice = _place_component(rng, height, width, mask, border_margin=border_margin)
         comp_mask = np.zeros_like(mask)
         comp_mask[row_slice, col_slice] = True
         mask |= comp_mask

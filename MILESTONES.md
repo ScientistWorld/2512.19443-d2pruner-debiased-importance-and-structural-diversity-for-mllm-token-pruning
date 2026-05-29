@@ -23,6 +23,11 @@
 - Confirmed the method is a real D2Pruner implementation rather than a surrogate: debiased relative attention, hybrid semantic/spatial adjacency, and greedy MIS-style selection are present.
 - Added a second planned localization experiment for periphery positional bias; a CPU test job is being submitted before claiming `core_claim_plus`.
 
+### [2026-05-29 07:22] - core_claim
+- Two-experiment CPU job completed and validation passed.
+- The periphery split was tightened after audit because raw-attention baselines retained too many components when targets were allowed near the biased image border.
+- A follow-up CPU test job is being submitted with center-constrained periphery targets before claiming `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.
 - Higher milestones would require adding real 7B-8B MLLM integrations and the full RefCOCO/general-understanding benchmark matrix.
