@@ -22,3 +22,12 @@
 - The split is a stratified 60/60 sample split per experiment. It should be fast and balanced, but the runner should watch for metric saturation on `hit_rate` if future methods approach perfect component coverage.
 - `evaluate_test.sh` optionally reads `scoring/scores_train.json` to require the same method set on test. If test is run without train scores, it will score every prediction file it finds, which is acceptable but slightly less strict.
 - The test slice uses the same public datasets as the train slice with complementary sample IDs. This catches overfitting to visible train examples and metric gaming, but does not protect against a future agent that deliberately reverse-engineers the complement from the visible split procedure.
+
+## Runner Assessment
+
+- Job `08df1945-0e4` ran `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` on CPU and exited with code 0.
+- The job produced `scoring/scores_train.json` and `scoring/scores_test.json` with the same two experiments and the same method identifiers (`d2pruner`, `dart_like`, `fastv`) on both slices.
+- Train and test values are not byte-identical. The largest expected slice gap is on the periphery-biased baseline hit rates, while the proposed method remains stable across slices.
+- The proposed method saturates the component-coverage metrics (`hit_rate`, `object_token_recall`, and `all_component_hit_rate`) on both slices, but the added precision and positional-bias metrics remain non-saturated and continue to distinguish improvements that preserve coverage with cleaner retained-token choices.
+- `retain_ratio`, `flops_ratio_est`, and `duplicate_selection_rate` are equal across the packaged methods in this run. They are retained as constraint and anti-shortcut checks: future submissions that use larger budgets or duplicate indices will move these metrics.
+- `python validate.py --reference-only` and `python validate.py --compare` pass after the run, including the train/test split checks for method-key parity, value differentiation, and primary-metric discrimination.

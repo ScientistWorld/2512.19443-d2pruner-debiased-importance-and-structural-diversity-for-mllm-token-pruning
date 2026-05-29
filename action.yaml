@@ -1,4 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against saved final prediction artifacts; populate scores_train/test."
+milestone: core_claim_plus
+notes: "Stratified complementary train/test split; 16 train metrics and 16 test metrics populated for 2 experiments x 3 methods; d2pruner coverage is saturated but precision/bias metrics remain non-saturated; train/test gaps are small for d2pruner and larger but plausible for baselines."
