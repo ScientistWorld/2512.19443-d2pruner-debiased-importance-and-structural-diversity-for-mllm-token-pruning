@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 0.7758564814814822,
+          "retain_ratio": 0.10069444444444332,
+          "flops_ratio_est": 0.010139371141975082
+        },
+        "dart_like": {
+          "hit_rate": 0.47333333333333333,
+          "object_token_recall": 0.33819444444444435,
+          "retain_ratio": 0.10069444444444332,
+          "flops_ratio_est": 0.010139371141975082
+        },
+        "di_only": {
+          "hit_rate": 1.0,
+          "object_token_recall": 0.9756828703703705,
+          "retain_ratio": 0.10069444444444332,
+          "flops_ratio_est": 0.010139371141975082
+        },
+        "fastv": {
+          "hit_rate": 0.44666666666666666,
+          "object_token_recall": 0.34907407407407404,
+          "retain_ratio": 0.10069444444444332,
+          "flops_ratio_est": 0.010139371141975082
+        }
+      }
+    }
+  }
+}
