@@ -6,6 +6,8 @@ The paper has been analyzed and a faithful D2Pruner core implementation is in `m
 
 The reusable benchmark is a synthetic token-grid localization task in `data/synthetic_grid.py`. It preserves the paper's central failure mode: raw attention is corrupted by positional bias, while a multi-component target region is small and must be covered under a 10% token budget.
 
+Continuation audit on 2026-05-29 confirmed that the implementation is not a surrogate, `eval/` does not import from `method/`, `scripts/evaluate.sh` works standalone, and `python validate.py --compare` passes.
+
 ## Results
 
 The corrected CPU test jobs completed successfully and `python validate.py --compare` passed. On the bottom-bias synthetic localization benchmark, D2Pruner preserved all target components under the same 10.07% retained-token budget used by the baselines:

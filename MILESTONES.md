@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-29 07:15] - core_claim_plus
+- Audited the continued workspace after the milestone reset.
+- Confirmed `method/` implements the paper's actual D2Pruner token-selection computation rather than a surrogate.
+- Confirmed `eval/` is independent from `method/`, `scripts/evaluate.sh` works standalone, and `python validate.py --compare` passes.
+
 ### [2026-05-29 07:09] - core_claim_plus
 - Implemented D2Pruner's debiased relative-attention scoring, semantic/spatial graph construction, and greedy MIS-style pivot selection.
 - Packaged bottom-bias and periphery-bias synthetic localization experiments at a fixed 10% token budget.

@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "D2Pruner core algorithm is implemented and packaged. CPU test jobs reproduced the bottom-bias and periphery-bias synthetic localization settings, and validate.py --compare passes."
+notes: "Continuation audit restored core_claim_plus: method implements D2Pruner's actual pruning computation, standalone evaluation works, prior CPU jobs reproduced both synthetic localization settings, and validate.py --compare passes."
