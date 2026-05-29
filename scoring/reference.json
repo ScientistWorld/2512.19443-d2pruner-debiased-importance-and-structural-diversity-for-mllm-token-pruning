@@ -3,7 +3,7 @@
     "localization_retain10": {
       "description": "Referring localization under aggressive visual-token pruning, corresponding to the paper's InternVL-2.5-8B RefCOCO/RefCOCO+/RefCOCOg setting with 10% visual tokens retained.",
       "weight": 1.0,
-      "primary_metric": "hit_rate",
+      "primary_metric": "object_token_recall",
       "metrics": {
         "hit_rate": {"higher_is_better": true, "coefficient": 1.0},
         "object_token_recall": {"higher_is_better": true, "coefficient": 0.5},

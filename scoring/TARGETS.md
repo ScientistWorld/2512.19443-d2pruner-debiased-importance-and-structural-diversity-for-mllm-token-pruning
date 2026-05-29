@@ -3,8 +3,8 @@
 ## Primary: localization_retain10
 
 Tests whether a system can preserve the target region under aggressive visual-token pruning.
-- **Metric**: `hit_rate` (higher is better; majority of target components retained on component-annotated data)
-- **Metric**: `object_token_recall` (higher is better; fraction of target components retained on component-annotated data)
+- **Primary metric**: `object_token_recall` (higher is better; fraction of target components retained on component-annotated data)
+- **Secondary metric**: `hit_rate` (higher is better; majority of target components retained on component-annotated data)
 - **Run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh`
 
 ## Constraint: localization_retain10
