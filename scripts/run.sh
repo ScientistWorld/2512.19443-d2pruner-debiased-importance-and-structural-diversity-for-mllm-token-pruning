@@ -22,3 +22,6 @@ bash scripts/evaluate_test.sh /home/user/checkpoints
 
 echo "Validating scoring files"
 python validate.py --compare
+
+echo "Running evaluator tests"
+python -m pytest eval/test -q

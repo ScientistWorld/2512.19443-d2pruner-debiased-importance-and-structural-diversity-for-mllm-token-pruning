@@ -8,6 +8,10 @@ The reusable benchmark is a synthetic token-grid localization task in `data/synt
 
 Continuation audit on 2026-05-29 confirmed that the implementation is not a surrogate, `eval/` does not import from `method/`, `scripts/evaluate.sh` works standalone, and `python validate.py --compare` passes.
 
+Packaging audit on 2026-05-29 found that the optional evaluator tests need `pytest`; `environment/setup.sh` now installs it and `scripts/run.sh` runs the tests in the packaged CPU job.
+
+Documentation audit also refreshed `DESIGN_NOTES.md` to match the current four-metric train/test evaluator; old notes referenced removed anti-shortcut metrics and absent score files.
+
 ## Results
 
 The corrected CPU test jobs completed successfully and `python validate.py --compare` passed. On the bottom-bias synthetic localization benchmark, D2Pruner preserved all target components under the same 10.07% retained-token budget used by the baselines:

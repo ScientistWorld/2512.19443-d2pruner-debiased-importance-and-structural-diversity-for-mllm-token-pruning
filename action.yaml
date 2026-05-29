@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; workspace is ready as a synthetic core-claim-plus D2Pruner gym."
+notes: "CPU package verification: rerun reproduction, train/test scoring, validate.py --compare, and evaluator pytest suite after adding pytest to setup.sh."

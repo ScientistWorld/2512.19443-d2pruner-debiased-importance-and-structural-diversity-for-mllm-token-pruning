@@ -16,4 +16,4 @@
 
 set -euo pipefail
 
-uv pip install --system numpy
+uv pip install --system numpy pytest
