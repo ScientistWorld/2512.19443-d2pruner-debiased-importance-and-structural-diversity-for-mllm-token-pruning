@@ -13,5 +13,12 @@ set -euo pipefail
 
 cd /home/user
 
+echo "Running end-to-end synthetic D2Pruner reproduction"
+bash scripts/reproduce.sh
+
+echo "Running split evaluators"
 bash scripts/evaluate_train.sh /home/user/checkpoints
 bash scripts/evaluate_test.sh /home/user/checkpoints
+
+echo "Validating scoring files"
+python validate.py --compare
