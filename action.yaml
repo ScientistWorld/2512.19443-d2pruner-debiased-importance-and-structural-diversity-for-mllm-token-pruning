@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke job: run the synthetic D2Pruner reproduction end-to-end and validate scores."
+milestone: method_runs
+notes: "CPU test job: rerun the corrected synthetic D2Pruner reproduction, regenerate scores without diagnostic-only methods, and validate comparison."
