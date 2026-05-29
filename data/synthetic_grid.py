@@ -1,4 +1,4 @@
-"""Synthetic token-grid localization benchmark for D2Pruner.
+"""Synthetic token-grid localization benchmark.
 
 The paper's full benchmarks require multiple large MLLMs and referring
 expression datasets. This controlled dataset preserves the phenomenon under
@@ -109,8 +109,8 @@ def _make_sample(rng: np.random.Generator, height: int, width: int, dim: int, bi
     semantic = semantic + 0.35 * strength_by_index
     semantic = (semantic - semantic.min()) / (semantic.max() - semantic.min() + 1e-7)
     prior = _bias_prior(height, width, bias_mode)
-    # Raw attention is corrupted by position bias; relative attention can recover
-    # semantic salience by dividing by the same prior.
+    # Raw attention is corrupted by a content-independent position prior, so
+    # useful selectors must separate target evidence from location bias.
     original_attention = prior * (0.15 + 0.85 * semantic) + 0.05 * rng.random(n)
     original_attention = np.maximum(original_attention, 1e-6)
 

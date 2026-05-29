@@ -6,11 +6,11 @@ This benchmark is about training-free visual token selection for multimodal infe
 
 ## Core Contribution
 
-The paper's contribution is better token scoring and subset selection under positional bias and visual redundancy. A scientist should improve the way tokens are ranked, debiased, grouped, or selected under a fixed token budget.
+The paper's contribution is better token scoring and subset selection under positional bias and visual redundancy. A scientist should improve the way tokens are ranked, calibrated, grouped, or selected under a fixed token budget.
 
 ## Approach Scope
 
-Work should remain within visual token pruning or token compression for multimodal inference. Changes may alter importance scoring, bias calibration, graph construction, diversity objectives, or greedy/optimization-based subset selection.
+Work should remain within visual token pruning or token compression for multimodal inference. Changes may alter importance scoring, bias calibration, neighborhood/grouping rules, coverage objectives, or optimization-based subset selection.
 
 ## Out of Bounds
 

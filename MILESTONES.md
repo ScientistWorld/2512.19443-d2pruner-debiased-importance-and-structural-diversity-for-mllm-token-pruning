@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-05-29 07:39] - core_claim_plus
+- Completed final verification of structure, scoring, and method/problem separation.
+- Tightened method-agnostic documentation and scoring notes without changing the reached milestone.
+
 ### [2026-05-29 07:15] - core_claim_plus
 - Audited the continued workspace after the milestone reset.
 - Confirmed `method/` implements the paper's actual D2Pruner token-selection computation rather than a surrogate.

@@ -2,17 +2,18 @@
   "experiments": {
     "localization_retain10": {
       "description": "Referring localization under aggressive visual-token pruning with bottom positional bias, corresponding to the paper's localization setting with 10% visual tokens retained.",
+      "notes": "Paper values are from Table 3, InternVL-2.5-8B RefCOCO-family localization average at 10% retained visual tokens. The packaged benchmark uses a synthetic bottom-bias token-grid task to reproduce the same localization-and-token-budget claim at small scale. The dart_like baseline uses the paper's DivPrune average as the closest published diversity-preserving baseline reference.",
       "weight": 0.5,
       "primary_metric": "object_token_recall",
       "metrics": {
         "hit_rate": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Fraction of examples where retained visual tokens cover a majority of annotated target components."
         },
         "object_token_recall": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 1.0,
           "description": "Mean fraction of annotated target components preserved after token pruning."
         },
         "retain_ratio": {
@@ -52,17 +53,18 @@
     },
     "localization_periphery_retain10": {
       "description": "Referring localization under aggressive visual-token pruning with periphery positional bias, reflecting the paper's InternVL/QwenVL bias analysis and InternVL-2.5-8B RefCOCO-family 10% retained-token setting.",
+      "notes": "Paper values are the same Table 3 InternVL-2.5-8B 10% retained-token averages reused as reference context. This synthetic periphery-bias variant tests the paper's positional-bias claim on an additional controlled setting rather than a separately reported paper table. The dart_like baseline uses the paper's DivPrune average as the closest published diversity-preserving baseline reference.",
       "weight": 0.5,
       "primary_metric": "object_token_recall",
       "metrics": {
         "hit_rate": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Fraction of examples where retained visual tokens cover a majority of annotated target components."
         },
         "object_token_recall": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 1.0,
           "description": "Mean fraction of annotated target components preserved after token pruning."
         },
         "retain_ratio": {
