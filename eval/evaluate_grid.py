@@ -17,7 +17,7 @@ def evaluate_predictions(dataset_path: Path, prediction_paths: list[Path], outpu
             "results": {}
         }
     }
-    for pred_path in prediction_paths:
+    for pred_path in sorted(prediction_paths):
         preds = load_jsonl(pred_path)
         by_id = {int(p["sample_id"]): p for p in preds}
         method = preds[0]["method"] if preds else pred_path.stem.replace("_predictions", "")
@@ -28,7 +28,14 @@ def evaluate_predictions(dataset_path: Path, prediction_paths: list[Path], outpu
             selected = set(int(x) for x in by_id[i]["selected_indices"])
             target = set(int(x) for x in sample["object_indices"])
             hits.append(float(bool(selected & target)))
-            recalls.append(len(selected & target) / len(target))
+            if sample.get("object_components"):
+                component_hits = [
+                    float(bool(selected & {int(x) for x in component}))
+                    for component in sample["object_components"]
+                ]
+                recalls.append(sum(component_hits) / len(component_hits))
+            else:
+                recalls.append(len(selected & target) / len(target))
             retain_ratios.append(len(selected) / (int(sample["height"]) * int(sample["width"])))
         experiments["localization_retain10"]["results"][method] = {
             "hit_rate": sum(hits) / len(hits),

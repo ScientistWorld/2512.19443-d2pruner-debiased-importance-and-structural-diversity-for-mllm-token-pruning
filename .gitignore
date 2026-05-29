@@ -29,6 +29,8 @@ checkpoints/
 # scratch by scripts/download.sh. Everything else under data/ IS tracked.
 data/downloads/
 !data/downloads/.gitkeep
+data/grid_localization.jsonl
+data/*.jsonl.tmp
 
 # Container artifacts (multi-GB)
 environment/container.sif
@@ -70,6 +72,7 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+jobs/
 .venv/
 venv/
 env/

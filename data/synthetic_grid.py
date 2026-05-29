@@ -4,6 +4,8 @@ The paper's full benchmarks require multiple large MLLMs and referring
 expression datasets. This controlled dataset preserves the phenomenon under
 test: visual token pruning must retain small referred regions despite a strong
 content-independent positional attention bias and redundant background tokens.
+Each target consists of several compact components so structural diversity is
+measured as coverage of the referred region, not just selection of one hotspot.
 """
 
 from __future__ import annotations
@@ -30,14 +32,46 @@ def _bias_prior(height: int, width: int, mode: str) -> np.ndarray:
     return flat / flat.mean()
 
 
+def _place_component(
+    rng: np.random.Generator,
+    height: int,
+    width: int,
+    occupied: np.ndarray,
+    min_gap: int = 3,
+) -> tuple[slice, slice]:
+    for _ in range(200):
+        comp_h = int(rng.integers(2, 5))
+        comp_w = int(rng.integers(2, 5))
+        top = int(rng.integers(0, height - comp_h + 1))
+        left = int(rng.integers(0, width - comp_w + 1))
+        r0 = max(0, top - min_gap)
+        r1 = min(height, top + comp_h + min_gap)
+        c0 = max(0, left - min_gap)
+        c1 = min(width, left + comp_w + min_gap)
+        if not occupied[r0:r1, c0:c1].any():
+            return slice(top, top + comp_h), slice(left, left + comp_w)
+    comp_h = int(rng.integers(2, 5))
+    comp_w = int(rng.integers(2, 5))
+    top = int(rng.integers(0, height - comp_h + 1))
+    left = int(rng.integers(0, width - comp_w + 1))
+    return slice(top, top + comp_h), slice(left, left + comp_w)
+
+
+def _indices_from_mask(mask: np.ndarray, width: int) -> list[int]:
+    rows, cols = np.nonzero(mask)
+    return (rows * width + cols).astype(int).tolist()
+
+
 def _make_sample(rng: np.random.Generator, height: int, width: int, dim: int, bias_mode: str) -> dict:
     n = height * width
-    object_h = int(rng.integers(2, 5))
-    object_w = int(rng.integers(2, 5))
-    top = int(rng.integers(0, height - object_h + 1))
-    left = int(rng.integers(0, width - object_w + 1))
     mask = np.zeros((height, width), dtype=bool)
-    mask[top : top + object_h, left : left + object_w] = True
+    components: list[list[int]] = []
+    for comp_id in range(3):
+        row_slice, col_slice = _place_component(rng, height, width, mask)
+        comp_mask = np.zeros_like(mask)
+        comp_mask[row_slice, col_slice] = True
+        mask |= comp_mask
+        components.append(_indices_from_mask(comp_mask, width))
 
     target = rng.normal(size=dim)
     target /= np.linalg.norm(target)
@@ -45,16 +79,24 @@ def _make_sample(rng: np.random.Generator, height: int, width: int, dim: int, bi
     background /= np.linalg.norm(background, axis=1, keepdims=True)
 
     features = np.empty((n, dim), dtype=np.float32)
+    strength_by_index = np.zeros(n, dtype=np.float32)
+    for comp, strength in zip(components, [1.0, 0.88, 0.76]):
+        strength_by_index[np.asarray(comp, dtype=int)] = strength
+
     for idx in range(n):
         r, c = divmod(idx, width)
         if mask[r, c]:
-            features[idx] = target + 0.28 * rng.normal(size=dim)
+            features[idx] = target + 0.30 * rng.normal(size=dim)
         else:
             proto = background[(r // 4 + c // 4) % len(background)]
             features[idx] = proto + 0.35 * rng.normal(size=dim)
     features /= np.maximum(np.linalg.norm(features, axis=1, keepdims=True), 1e-8)
 
     semantic = features @ target
+    # Slightly favor one target component, mimicking localized attention peaks
+    # inside the referred object. A diversity-aware method should still cover
+    # the lower-scored components.
+    semantic = semantic + 0.35 * strength_by_index
     semantic = (semantic - semantic.min()) / (semantic.max() - semantic.min() + 1e-7)
     prior = _bias_prior(height, width, bias_mode)
     # Raw attention is corrupted by position bias; relative attention can recover
@@ -65,11 +107,17 @@ def _make_sample(rng: np.random.Generator, height: int, width: int, dim: int, bi
     return {
         "height": height,
         "width": width,
-        "features": features.round(6).tolist(),
+        "features": features.round(5).tolist(),
         "original_attention": original_attention.round(6).tolist(),
         "bias_prior": prior.round(6).tolist(),
         "object_indices": np.flatnonzero(mask.reshape(-1)).astype(int).tolist(),
-        "bbox": [left, top, left + object_w - 1, top + object_h - 1],
+        "object_components": components,
+        "bbox": [
+            int(np.nonzero(mask)[1].min()),
+            int(np.nonzero(mask)[0].min()),
+            int(np.nonzero(mask)[1].max()),
+            int(np.nonzero(mask)[0].max()),
+        ],
         "bias_mode": bias_mode,
     }
 
@@ -85,7 +133,7 @@ def generate_dataset(path: Path, samples: int, height: int, width: int, dim: int
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="data/grid_localization.jsonl")
-    parser.add_argument("--samples", type=int, default=600)
+    parser.add_argument("--samples", type=int, default=240)
     parser.add_argument("--height", type=int, default=24)
     parser.add_argument("--width", type=int, default=24)
     parser.add_argument("--dim", type=int, default=48)

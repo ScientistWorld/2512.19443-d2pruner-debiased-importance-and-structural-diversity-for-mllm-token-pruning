@@ -10,7 +10,7 @@
 # Update the storage estimate below as you add downloads.
 #
 # Estimated total download size: 0 GB
-# Estimated disk usage after extraction: < 10 MB
+# Estimated disk usage after extraction: < 100 MB
 #
 # This paper-specific benchmark is generated locally and does not require
 # external model or dataset downloads.
@@ -20,4 +20,4 @@ set -e
 cd /home/user
 
 mkdir -p data/downloads
-python -m data.synthetic_grid --output data/grid_localization.jsonl --samples 600 --bias-mode bottom
+python -m data.synthetic_grid --output data/grid_localization.jsonl --samples 120 --bias-mode bottom

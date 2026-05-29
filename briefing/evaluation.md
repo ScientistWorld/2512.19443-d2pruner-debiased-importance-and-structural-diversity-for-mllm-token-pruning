@@ -2,7 +2,7 @@
 
 ## Metrics
 
-`hit_rate` is the fraction of samples where at least one retained token overlaps the target region. `object_token_recall` is the average fraction of target-region tokens retained. `retain_ratio` is the fraction of all visual tokens kept, and `flops_ratio_est` is the squared retained-token ratio, a model-independent proxy for self-attention prefill FLOPs.
+`hit_rate` is the fraction of samples where at least one retained token overlaps the target region. `object_token_recall` measures target-region coverage: for datasets with component annotations, it is the average fraction of target components with at least one retained token; otherwise it falls back to the fraction of target-region tokens retained. `retain_ratio` is the fraction of all visual tokens kept, and `flops_ratio_est` is the squared retained-token ratio, a model-independent proxy for self-attention prefill FLOPs.
 
 Higher `hit_rate` and `object_token_recall` are better. Lower `retain_ratio` and `flops_ratio_est` are better when accuracy is maintained.
 
@@ -10,7 +10,7 @@ Higher `hit_rate` and `object_token_recall` are better. Lower `retain_ratio` and
 
 The paper compares against raw-importance pruning and diversity-oriented pruning. The reference target is the paper's 10% retained-token localization result on InternVL-2.5-8B across RefCOCO, RefCOCO+, and RefCOCOg.
 
-This reproduction uses a controlled synthetic token-grid localization benchmark because the complete paper evaluation requires several 7B-8B MLLMs and many external benchmark suites. The replacement keeps the same measurement question: whether aggressive token pruning preserves the small referred region under a strong positional attention bias.
+This reproduction uses a controlled synthetic token-grid localization benchmark because the complete paper evaluation requires several 7B-8B MLLMs and many external benchmark suites. The replacement keeps the same measurement question: whether aggressive token pruning preserves all parts of a small referred region under a strong positional attention bias.
 
 ## Evaluation Protocol
 

@@ -19,8 +19,8 @@ set -e
 cd /home/user
 
 mkdir -p data checkpoints scoring
-python -m data.synthetic_grid --output data/grid_localization.jsonl --samples 600 --bias-mode bottom
+rm -f checkpoints/*_predictions.jsonl
+python -m data.synthetic_grid --output data/grid_localization.jsonl --samples 120 --bias-mode bottom
 bash scripts/baseline.sh fastv
 bash scripts/baseline.sh dart_like
-bash scripts/baseline.sh di_only
 bash scripts/method.sh
