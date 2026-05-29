@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -28,6 +28,11 @@
 - The periphery split was tightened after audit because raw-attention baselines retained too many components when targets were allowed near the biased image border.
 - A follow-up CPU test job is being submitted with center-constrained periphery targets before claiming `core_claim_plus`.
 
+### [2026-05-29 07:26] - core_claim_plus
+- Follow-up CPU test job completed with `python validate.py --compare` passing on both localization experiments.
+- Bottom-bias setting: D2Pruner reached `object_token_recall=1.000` at `retain_ratio=0.1007`; FastV and DART-like baselines reached `0.467` and `0.461`.
+- Periphery-bias setting: D2Pruner reached `object_token_recall=1.000` at `retain_ratio=0.1007`; FastV and DART-like baselines reached `0.581` and `0.575`.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
 - Higher milestones would require adding real 7B-8B MLLM integrations and the full RefCOCO/general-understanding benchmark matrix.

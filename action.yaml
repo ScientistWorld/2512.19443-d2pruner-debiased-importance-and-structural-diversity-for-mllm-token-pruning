@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Follow-up CPU container test after tightening the periphery-bias split. Regenerates bottom and center-constrained periphery localization data, evaluates D2Pruner plus FastV and DART-like baselines, and validates the two-experiment scores schema."
+milestone: core_claim_plus
+notes: "Validated D2Pruner on bottom-bias and periphery-bias synthetic localization settings. Both pass the packaged evaluator and validation under the same 10.07% retained-token budget; further milestones require real 7B-8B MLLM benchmark integration."

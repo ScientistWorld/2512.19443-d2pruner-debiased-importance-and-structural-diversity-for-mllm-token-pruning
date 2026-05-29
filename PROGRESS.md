@@ -8,11 +8,17 @@ The reusable benchmark is a synthetic token-grid localization task in `data/synt
 
 ## Results
 
-The corrected CPU test job completed successfully and `python validate.py --compare` passed. On the synthetic localization benchmark, D2Pruner preserved all target components under the same 10.07% retained-token budget used by the baselines:
+The corrected CPU test jobs completed successfully and `python validate.py --compare` passed. On the bottom-bias synthetic localization benchmark, D2Pruner preserved all target components under the same 10.07% retained-token budget used by the baselines:
 
 - `d2pruner`: `hit_rate=1.000`, `object_token_recall=1.000`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
 - `fastv`: `hit_rate=0.442`, `object_token_recall=0.467`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
 - `dart_like`: `hit_rate=0.408`, `object_token_recall=0.461`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
+
+On the periphery-bias extension, D2Pruner also preserved all target components while the baselines dropped substantially:
+
+- `d2pruner`: `hit_rate=1.000`, `object_token_recall=1.000`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
+- `fastv`: `hit_rate=0.658`, `object_token_recall=0.581`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
+- `dart_like`: `hit_rate=0.675`, `object_token_recall=0.575`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
 
 An earlier CPU test job also executed D2Pruner and wrote predictions/scores, reaching `method_runs`, but failed validation because a diagnostic DI-only ablation prediction was included in `scores.json` without a corresponding paper-number reference entry.
 
@@ -24,7 +30,7 @@ Observed diagnostic numbers from that earlier failed run:
 
 ## Remaining
 
-The packaged environment reaches `core_claim`. A periphery-bias extension has been implemented and is pending container execution; if it passes, the environment reaches `core_claim_plus`. Higher milestones beyond that would require adding real MLLM integration on RefCOCO-family data or the general-understanding benchmark suite.
+The packaged environment reaches `core_claim_plus`. Higher milestones beyond that would require adding real MLLM integration on RefCOCO-family data or the general-understanding benchmark suite.
 
 ## Issues
 
