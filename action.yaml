@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Stratified complementary train/test split; 16 train metrics and 16 test metrics populated for 2 experiments x 3 methods; d2pruner coverage is saturated but precision/bias metrics remain non-saturated; train/test gaps are small for d2pruner and larger but plausible for baselines."
+notes: "Fixed scripts/download.sh so a fresh clone does not require preinstalled numpy and creates the ignored default dataset path from tracked synthetic data."
