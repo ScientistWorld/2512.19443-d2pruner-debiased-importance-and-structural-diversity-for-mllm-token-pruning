@@ -33,6 +33,10 @@
 - Bottom-bias setting: D2Pruner reached `object_token_recall=1.000` at `retain_ratio=0.1007`; FastV and DART-like baselines reached `0.467` and `0.461`.
 - Periphery-bias setting: D2Pruner reached `object_token_recall=1.000` at `retain_ratio=0.1007`; FastV and DART-like baselines reached `0.581` and `0.575`.
 
+### [2026-05-29 07:31] - core_claim_plus
+- Fixed validation paper-consistency errors by mapping the packaged feature-diversity baseline to the paper's DivPrune diversity baseline rather than exact DART.
+- Revalidated the two-experiment score schema and retained `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
 - Higher milestones would require adding real 7B-8B MLLM integrations and the full RefCOCO/general-understanding benchmark matrix.

@@ -20,8 +20,8 @@
         },
         "dart_like": {
           "type": "baseline",
-          "hit_rate": 0.2215,
-          "object_token_recall": 0.2215,
+          "hit_rate": 0.4065,
+          "object_token_recall": 0.4065,
           "retain_ratio": 0.1,
           "flops_ratio_est": 0.01
         },
@@ -54,8 +54,8 @@
         },
         "dart_like": {
           "type": "baseline",
-          "hit_rate": 0.2215,
-          "object_token_recall": 0.2215,
+          "hit_rate": 0.4065,
+          "object_token_recall": 0.4065,
           "retain_ratio": 0.1,
           "flops_ratio_est": 0.01
         },

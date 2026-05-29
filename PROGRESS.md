@@ -38,6 +38,8 @@ The full paper evaluation uses multiple 7B-8B MLLMs and many benchmark suites. T
 
 The first periphery-bias extension passed validation, but the split was not stringent enough because target components could be sampled near the biased periphery. The generator now keeps periphery-bias targets away from the image border so raw-attention pruning is tested against the intended failure mode.
 
+The diversity baseline in code is a simple feature-diversity pruner, not a faithful implementation of DART. Its reference entry is therefore mapped to the paper's DivPrune 10% InternVL localization result (`40.65%`) rather than DART's `22.15%`, avoiding an invalid paper-consistency comparison.
+
 ## Deviations from Paper
 
 - Paper: evaluates on LLaVA-1.5-7B, LLaVA-NeXT-7B, Qwen2.5-VL-7B, and InternVL-2.5-8B across general understanding and RefCOCO-family localization benchmarks.
