@@ -12,13 +12,14 @@
 # Estimated total download size: 0 GB
 # Estimated disk usage after extraction: < 100 MB
 #
-# This paper-specific benchmark is generated locally and does not require
-# external model or dataset downloads.
+# This paper-specific benchmark ships first-party synthetic JSONL files in
+# data/ and does not require external model or dataset downloads.
 
 set -euo pipefail
 
 cd /home/user
 
 mkdir -p data/downloads
-python -m data.synthetic_grid --output data/grid_localization_bottom.jsonl --samples 120 --bias-mode bottom
-python -m data.synthetic_grid --output data/grid_localization_periphery.jsonl --samples 120 --bias-mode periphery
+if [ ! -f data/grid_localization.jsonl ]; then
+  cp data/grid_localization_bottom.jsonl data/grid_localization.jsonl
+fi
