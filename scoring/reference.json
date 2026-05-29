@@ -7,8 +7,18 @@
       "metrics": {
         "hit_rate": {"higher_is_better": true, "coefficient": 1.0},
         "object_token_recall": {"higher_is_better": true, "coefficient": 0.5},
+        "all_component_hit_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Fraction of examples where every annotated target component has at least one retained token, catching methods that preserve only a single target hotspot."
+        },
         "retain_ratio": {"higher_is_better": false, "coefficient": -0.3},
-        "flops_ratio_est": {"higher_is_better": false, "coefficient": -0.2}
+        "flops_ratio_est": {"higher_is_better": false, "coefficient": -0.2},
+        "selected_bias_prior": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Mean positional-bias prior over selected visual tokens, discouraging methods that keep biased positions instead of referred visual evidence."
+        }
       },
       "results": {
         "fastv": {
@@ -41,8 +51,18 @@
       "metrics": {
         "hit_rate": {"higher_is_better": true, "coefficient": 1.0},
         "object_token_recall": {"higher_is_better": true, "coefficient": 0.5},
+        "all_component_hit_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Fraction of examples where every annotated target component has at least one retained token, catching methods that preserve only a single target hotspot."
+        },
         "retain_ratio": {"higher_is_better": false, "coefficient": -0.3},
-        "flops_ratio_est": {"higher_is_better": false, "coefficient": -0.2}
+        "flops_ratio_est": {"higher_is_better": false, "coefficient": -0.2},
+        "selected_bias_prior": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Mean positional-bias prior over selected visual tokens, discouraging methods that keep biased positions instead of referred visual evidence."
+        }
       },
       "results": {
         "fastv": {
