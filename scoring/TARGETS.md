@@ -9,7 +9,7 @@ Tests whether a system can preserve the target region under aggressive visual-to
 
 ## Primary: localization_periphery_retain10
 
-Tests whether the same system remains effective under the periphery positional attention bias family described for InternVL/QwenVL.
+Tests whether the same system remains effective when the positional attention bias favors image periphery tokens.
 - **Primary metric**: `object_token_recall` (higher is better; fraction of target components retained on component-annotated data)
 - **Secondary metric**: `hit_rate` (higher is better; majority of target components retained on component-annotated data)
 - **Run**: `bash scripts/reproduce.sh`

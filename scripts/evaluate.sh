@@ -30,7 +30,15 @@ cd /home/user
 mkdir -p scoring
 
 dataset="${DATASET_PATH:-data/grid_localization_bottom.jsonl}"
-checkpoint_dir="${CHECKPOINT_DIR:-checkpoints/bottom}"
+if [ -n "${CHECKPOINT_DIR:-}" ]; then
+  checkpoint_dir="$CHECKPOINT_DIR"
+elif find checkpoints/bottom -maxdepth 1 -type f -name '*_predictions.jsonl' -print -quit 2>/dev/null | grep -q .; then
+  checkpoint_dir="checkpoints/bottom"
+elif find checkpoints -maxdepth 1 -type f -name '*_predictions.jsonl' -print -quit 2>/dev/null | grep -q .; then
+  checkpoint_dir="checkpoints"
+else
+  checkpoint_dir="checkpoints/bottom"
+fi
 experiment="${EXPERIMENT_NAME:-localization_retain10}"
 output="${EVAL_OUTPUT:-scoring/scores.json}"
 

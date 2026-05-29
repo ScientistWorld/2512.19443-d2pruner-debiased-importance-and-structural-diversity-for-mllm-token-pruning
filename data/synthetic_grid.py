@@ -4,8 +4,8 @@ The paper's full benchmarks require multiple large MLLMs and referring
 expression datasets. This controlled dataset preserves the phenomenon under
 test: visual token pruning must retain small referred regions despite a strong
 content-independent positional attention bias and redundant background tokens.
-Each target consists of several compact components so structural diversity is
-measured as coverage of the referred region, not just selection of one hotspot.
+Each target consists of several compact components, so the evaluation measures
+coverage of the whole referred region, not just selection of one hotspot.
 """
 
 from __future__ import annotations
@@ -103,14 +103,14 @@ def _make_sample(rng: np.random.Generator, height: int, width: int, dim: int, bi
     features /= np.maximum(np.linalg.norm(features, axis=1, keepdims=True), 1e-8)
 
     semantic = features @ target
-    # Slightly favor one target component, mimicking localized attention peaks
-    # inside the referred object. A diversity-aware method should still cover
-    # the lower-scored components.
+    # Slightly favor one target component, mimicking localized evidence peaks
+    # inside the referred object while leaving other components necessary for
+    # full-region coverage.
     semantic = semantic + 0.35 * strength_by_index
     semantic = (semantic - semantic.min()) / (semantic.max() - semantic.min() + 1e-7)
     prior = _bias_prior(height, width, bias_mode)
-    # Raw attention is corrupted by a content-independent position prior, so
-    # useful selectors must separate target evidence from location bias.
+    # The provided score is corrupted by a content-independent position prior,
+    # so target evidence is present but not directly sorted to the top.
     original_attention = prior * (0.15 + 0.85 * semantic) + 0.05 * rng.random(n)
     original_attention = np.maximum(original_attention, 1e-6)
 

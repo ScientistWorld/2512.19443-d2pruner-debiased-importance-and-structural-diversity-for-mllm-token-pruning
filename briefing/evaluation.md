@@ -8,7 +8,7 @@ Higher `hit_rate` and `object_token_recall` are better. Lower `retain_ratio` and
 
 ## Baselines and Targets
 
-The paper compares against raw-importance pruning and diversity-oriented pruning. The reference target is the paper's 10% retained-token localization result on InternVL-2.5-8B across RefCOCO, RefCOCO+, and RefCOCOg.
+The benchmark includes simple reference pruners with the same output format as any submitted method. The reference target is the paper's 10% retained-token localization result on InternVL-2.5-8B across RefCOCO, RefCOCO+, and RefCOCOg.
 
 This reproduction uses a controlled synthetic token-grid localization benchmark because the complete paper evaluation requires several 7B-8B MLLMs and many external benchmark suites. The replacement keeps the same measurement question: whether aggressive token pruning preserves all parts of a small referred region under a strong positional attention bias.
 

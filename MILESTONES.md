@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-29 07:48] - core_claim_plus
+- Completed final verification for gym readiness.
+- Cleaned method-agnostic documentation and improved evaluator artifact discovery.
+- Confirmed `python validate.py --compare` passes.
+
 ### [2026-05-29 07:42] - core_claim_plus
 - Added packaged `pytest` dependency and wired the CPU test job to run evaluator tests after reproduction and scoring validation.
 - Refreshed `DESIGN_NOTES.md` so it matches the current scoring schema.

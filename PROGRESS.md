@@ -12,6 +12,8 @@ Packaging audit on 2026-05-29 found that the optional evaluator tests need `pyte
 
 Documentation audit also refreshed `DESIGN_NOTES.md` to match the current four-metric train/test evaluator; old notes referenced removed anti-shortcut metrics and absent score files.
 
+Final verification on 2026-05-29 confirmed the workspace is ready for gym use at `core_claim_plus`. The final pass tightened method-agnostic documentation and made `scripts/evaluate.sh` more robust to compatible prediction artifacts under `checkpoints/`.
+
 ## Results
 
 The corrected CPU test jobs completed successfully and `python validate.py --compare` passed. On the bottom-bias synthetic localization benchmark, D2Pruner preserved all target components under the same 10.07% retained-token budget used by the baselines:

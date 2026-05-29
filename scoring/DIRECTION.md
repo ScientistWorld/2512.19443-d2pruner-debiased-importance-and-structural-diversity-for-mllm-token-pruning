@@ -4,9 +4,9 @@
 
 This benchmark is about training-free visual token selection for multimodal inference. The question is how to remove most visual tokens while preserving the small regions needed for localization.
 
-## Core Contribution
+## Research Focus
 
-The paper's contribution is better token scoring and subset selection under positional bias and visual redundancy. A scientist should improve the way tokens are ranked, calibrated, grouped, or selected under a fixed token budget.
+A scientist should improve how visual tokens are ranked, calibrated, grouped, or selected under a fixed token budget when the available token scores contain position-dependent artifacts and redundant background evidence.
 
 ## Approach Scope
 
