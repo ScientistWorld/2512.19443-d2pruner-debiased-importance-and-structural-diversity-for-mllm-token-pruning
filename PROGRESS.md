@@ -2,36 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+The paper has been analyzed and a faithful D2Pruner core implementation is in `method/d2pruner.py`. The implementation follows the paper's relative attention formula, semantic/spatial graph construction, thresholded adjacency, pivot selection, and greedy neighbor exclusion.
+
+The reusable benchmark is a synthetic token-grid localization task in `data/synthetic_grid.py`. It preserves the paper's central failure mode: raw attention is corrupted by positional bias, while the target region is small and must be preserved under a 10% token budget.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced numbers have been accepted yet. Local static validation passes, but local execution could not run because the login-node Python environment lacks NumPy. NumPy is listed in `environment/setup.sh`, so the next CPU job will run the full pipeline in the container.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run `scripts/run.sh` in a compute job, inspect `scoring/scores.json`, and update the milestone if D2Pruner runs end-to-end and outperforms the baselines on the localization benchmark.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The full paper evaluation uses multiple 7B-8B MLLMs and many benchmark suites. This reproduction uses a controlled substitute benchmark for the first milestone and documents the scale/data deviation.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper: evaluates on LLaVA-1.5-7B, LLaVA-NeXT-7B, Qwen2.5-VL-7B, and InternVL-2.5-8B across general understanding and RefCOCO-family localization benchmarks.
+- Reproduction: first milestone uses a synthetic token-grid localization benchmark with generated hidden states, raw attention, and bias priors.
+- Reason: the complete benchmark matrix requires large model downloads and extensive evaluation harnesses. The synthetic benchmark preserves the paper's algorithmic setting and central claim while keeping the environment reusable within the available budget.

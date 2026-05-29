@@ -1,0 +1,38 @@
+{
+  "experiments": {
+    "localization_retain10": {
+      "description": "Referring localization under aggressive visual-token pruning, corresponding to the paper's InternVL-2.5-8B RefCOCO/RefCOCO+/RefCOCOg setting with 10% visual tokens retained.",
+      "weight": 1.0,
+      "primary_metric": "hit_rate",
+      "metrics": {
+        "hit_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "object_token_recall": {"higher_is_better": true, "coefficient": 0.5},
+        "retain_ratio": {"higher_is_better": false, "coefficient": -0.3},
+        "flops_ratio_est": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "fastv": {
+          "type": "baseline",
+          "hit_rate": 0.345,
+          "object_token_recall": 0.345,
+          "retain_ratio": 0.1,
+          "flops_ratio_est": 0.01
+        },
+        "dart_like": {
+          "type": "baseline",
+          "hit_rate": 0.2215,
+          "object_token_recall": 0.2215,
+          "retain_ratio": 0.1,
+          "flops_ratio_est": 0.01
+        },
+        "d2pruner": {
+          "type": "proposed",
+          "hit_rate": 0.8568,
+          "object_token_recall": 0.8568,
+          "retain_ratio": 0.1,
+          "flops_ratio_est": 0.01
+        }
+      }
+    }
+  }
+}

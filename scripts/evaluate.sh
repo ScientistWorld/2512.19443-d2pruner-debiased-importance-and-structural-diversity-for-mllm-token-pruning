@@ -26,5 +26,19 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+predictions=()
+for path in checkpoints/*_predictions.jsonl; do
+  if [ -f "$path" ]; then
+    predictions+=("$path")
+  fi
+done
+
+if [ "${#predictions[@]}" -eq 0 ]; then
+  echo "No prediction files found under checkpoints/*_predictions.jsonl" >&2
+  exit 1
+fi
+
+python -m eval.evaluate_grid \
+  --dataset data/grid_localization.jsonl \
+  --predictions "${predictions[@]}" \
+  --output scoring/scores.json

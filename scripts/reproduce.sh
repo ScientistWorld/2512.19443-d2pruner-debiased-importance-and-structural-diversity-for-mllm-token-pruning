@@ -18,7 +18,9 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+mkdir -p data checkpoints scoring
+python -m data.synthetic_grid --output data/grid_localization.jsonl --samples 600 --bias-mode bottom
+bash scripts/baseline.sh fastv
+bash scripts/baseline.sh dart_like
+bash scripts/baseline.sh di_only
+bash scripts/method.sh

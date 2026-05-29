@@ -10,5 +10,12 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python -m method.run_d2pruner \
+  --input data/grid_localization.jsonl \
+  --output checkpoints/d2pruner_predictions.jsonl \
+  --retain-ratio 0.1 \
+  --alpha 0.5 \
+  --theta-sim 0.8 \
+  --pivot-ratio 0.7
+
+bash scripts/evaluate.sh

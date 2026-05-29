@@ -17,4 +17,9 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+name="${1:-fastv}"
+python -m baseline.run_baseline \
+  --name "$name" \
+  --input data/grid_localization.jsonl \
+  --output "checkpoints/${name}_predictions.jsonl" \
+  --retain-ratio 0.1

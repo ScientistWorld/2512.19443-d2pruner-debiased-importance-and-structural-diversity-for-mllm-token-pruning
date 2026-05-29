@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a multimodal inference system aggressively reduce the number of visual tokens while preserving the visual evidence needed for fine-grained localization and visual understanding?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Long visual token sequences dominate prefill compute and KV-cache memory in multimodal large language models. A useful solution should make inference cheaper without discarding small or spatially important regions.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful method keeps only a small fixed fraction of image tokens, retains tokens overlapping the referred object or salient region, and preserves strong localization performance. It should also report the retained-token fraction or a model-independent compute proxy so accuracy gains cannot be achieved by simply keeping more tokens.
