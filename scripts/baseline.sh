@@ -20,7 +20,7 @@ cd /home/user
 
 name="${1:-fastv}"
 dataset="${DATASET_PATH:-data/grid_localization_bottom.jsonl}"
-checkpoint_dir="${CHECKPOINT_DIR:-checkpoints}"
+checkpoint_dir="${CHECKPOINT_DIR:-checkpoints/bottom}"
 mkdir -p "$checkpoint_dir"
 
 python -m baseline.run_baseline \

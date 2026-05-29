@@ -30,7 +30,7 @@ cd /home/user
 mkdir -p scoring
 
 dataset="${DATASET_PATH:-data/grid_localization_bottom.jsonl}"
-checkpoint_dir="${CHECKPOINT_DIR:-checkpoints}"
+checkpoint_dir="${CHECKPOINT_DIR:-checkpoints/bottom}"
 experiment="${EXPERIMENT_NAME:-localization_retain10}"
 output="${EVAL_OUTPUT:-scoring/scores.json}"
 
@@ -38,11 +38,11 @@ predictions=()
 if [ -d "$checkpoint_dir" ]; then
   while IFS= read -r -d '' path; do
     predictions+=("$path")
-  done < <(find "$checkpoint_dir" -type f -name '*_predictions.jsonl' -print0 | sort -z)
+  done < <(find "$checkpoint_dir" -maxdepth 1 -type f -name '*_predictions.jsonl' -print0 | sort -z)
 fi
 
 if [ "${#predictions[@]}" -eq 0 ]; then
-  echo "No prediction files found under ${checkpoint_dir}/**/*_predictions.jsonl" >&2
+  echo "No prediction files found under ${checkpoint_dir}/*_predictions.jsonl" >&2
   exit 1
 fi
 

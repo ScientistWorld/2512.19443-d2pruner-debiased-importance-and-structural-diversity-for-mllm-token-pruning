@@ -9,7 +9,7 @@
 # Make sure all data, code, and dependencies are already in the
 # workspace or baked into the container before submitting.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 

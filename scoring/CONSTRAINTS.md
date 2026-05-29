@@ -14,7 +14,7 @@ Use `scripts/evaluate.sh` without modifying metric definitions. Prediction files
 
 ## Compliance Checklist
 
-- [ ] Uses the same generated `data/grid_localization_bottom.jsonl` or `data/grid_localization_periphery.jsonl` setting
+- [ ] Uses the same generated `data/grid_localization_bottom.jsonl` and `data/grid_localization_periphery.jsonl` settings
 - [ ] Average retained-token ratio is 10%
 - [ ] Metrics are produced by `scripts/evaluate.sh`
 - [ ] Method predictions do not include target labels or ground-truth boxes

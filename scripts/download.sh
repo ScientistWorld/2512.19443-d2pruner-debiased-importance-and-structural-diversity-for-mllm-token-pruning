@@ -15,7 +15,7 @@
 # This paper-specific benchmark is generated locally and does not require
 # external model or dataset downloads.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
