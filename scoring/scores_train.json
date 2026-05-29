@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "slice": "train",
+    "inputs": [
+      "tmp/eval_train/scores_bottom.json",
+      "tmp/eval_train/scores_periphery.json"
+    ]
+  },
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "all_component_hit_rate": 1.0,
+          "target_token_precision": 0.3936781609195401,
+          "retain_ratio": 0.10069444444444457,
+          "flops_ratio_est": 0.010139371141975334,
+          "duplicate_selection_rate": 0.0,
+          "selected_bias_prior": 0.6718885666666667
+        },
+        "dart_like": {
+          "hit_rate": 0.38333333333333336,
+          "object_token_recall": 0.4499999999999999,
+          "all_component_hit_rate": 0.05,
+          "target_token_precision": 0.16522988505747135,
+          "retain_ratio": 0.10069444444444457,
+          "flops_ratio_est": 0.010139371141975334,
+          "duplicate_selection_rate": 0.0,
+          "selected_bias_prior": 2.1492866025862067
+        },
+        "fastv": {
+          "hit_rate": 0.43333333333333335,
+          "object_token_recall": 0.4555555555555556,
+          "all_component_hit_rate": 0.05,
+          "target_token_precision": 0.17614942528735636,
+          "retain_ratio": 0.10069444444444457,
+          "flops_ratio_est": 0.010139371141975334,
+          "duplicate_selection_rate": 0.0,
+          "selected_bias_prior": 2.139420643965517
+        }
+      }
+    },
+    "localization_periphery_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "all_component_hit_rate": 1.0,
+          "target_token_precision": 0.3775862068965516,
+          "retain_ratio": 0.10069444444444457,
+          "flops_ratio_est": 0.010139371141975334,
+          "duplicate_selection_rate": 0.0,
+          "selected_bias_prior": 0.7517822293103451
+        },
+        "dart_like": {
+          "hit_rate": 0.5833333333333334,
+          "object_token_recall": 0.538888888888889,
+          "all_component_hit_rate": 0.08333333333333333,
+          "target_token_precision": 0.07270114942528737,
+          "retain_ratio": 0.10069444444444457,
+          "flops_ratio_est": 0.010139371141975334,
+          "duplicate_selection_rate": 0.0,
+          "selected_bias_prior": 1.3047002586206902
+        },
+        "fastv": {
+          "hit_rate": 0.5666666666666667,
+          "object_token_recall": 0.5444444444444444,
+          "all_component_hit_rate": 0.15,
+          "target_token_precision": 0.09281609195402302,
+          "retain_ratio": 0.10069444444444457,
+          "flops_ratio_est": 0.010139371141975334,
+          "duplicate_selection_rate": 0.0,
+          "selected_bias_prior": 1.288903554022989
+        }
+      }
+    }
+  }
+}
