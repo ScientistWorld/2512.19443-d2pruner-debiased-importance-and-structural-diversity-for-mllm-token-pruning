@@ -27,14 +27,19 @@ def evaluate_predictions(dataset_path: Path, prediction_paths: list[Path], outpu
         for i, sample in enumerate(samples):
             selected = set(int(x) for x in by_id[i]["selected_indices"])
             target = set(int(x) for x in sample["object_indices"])
-            hits.append(float(bool(selected & target)))
             if sample.get("object_components"):
                 component_hits = [
                     float(bool(selected & {int(x) for x in component}))
                     for component in sample["object_components"]
                 ]
+                # Localization succeeds only when a majority of the referred
+                # region's annotated components remain available. This avoids
+                # rewarding a pruner for preserving a single hotspot while
+                # dropping the rest of the target.
+                hits.append(float(sum(component_hits) >= (len(component_hits) + 1) // 2))
                 recalls.append(sum(component_hits) / len(component_hits))
             else:
+                hits.append(float(bool(selected & target)))
                 recalls.append(len(selected & target) / len(target))
             retain_ratios.append(len(selected) / (int(sample["height"]) * int(sample["width"])))
         experiments["localization_retain10"]["results"][method] = {

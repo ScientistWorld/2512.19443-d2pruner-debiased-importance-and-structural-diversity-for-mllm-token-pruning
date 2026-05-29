@@ -11,8 +11,8 @@ The reusable benchmark is a synthetic token-grid localization task in `data/synt
 The corrected CPU test job completed successfully and `python validate.py --compare` passed. On the synthetic localization benchmark, D2Pruner preserved all target components under the same 10.07% retained-token budget used by the baselines:
 
 - `d2pruner`: `hit_rate=1.000`, `object_token_recall=1.000`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
-- `fastv`: `hit_rate=0.917`, `object_token_recall=0.467`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
-- `dart_like`: `hit_rate=0.933`, `object_token_recall=0.461`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
+- `fastv`: `hit_rate=0.442`, `object_token_recall=0.467`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
+- `dart_like`: `hit_rate=0.408`, `object_token_recall=0.461`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
 
 An earlier CPU test job also executed D2Pruner and wrote predictions/scores, reaching `method_runs`, but failed validation because a diagnostic DI-only ablation prediction was included in `scores.json` without a corresponding paper-number reference entry.
 

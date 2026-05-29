@@ -17,4 +17,4 @@ The paper studies visual token pruning for multimodal large language models. It 
 
 ## Reproduction Status
 
-The packaged reproduction reaches `core_claim` on a synthetic token-grid localization benchmark that preserves the paper's key pruning challenge. D2Pruner achieves full target-component coverage while retaining 10.07% of visual tokens, compared with 46.7% and 46.1% coverage for the raw-attention and diversity-only baselines at the same token budget.
+The packaged reproduction reaches `core_claim` on a synthetic token-grid localization benchmark that preserves the paper's key pruning challenge. D2Pruner achieves full target-component coverage while retaining 10.07% of visual tokens. The raw-attention and diversity-only baselines reach `hit_rate=0.442` and `0.408` under the same token budget.

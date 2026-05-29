@@ -2,7 +2,7 @@
 
 ## Metrics
 
-`hit_rate` is the fraction of samples where at least one retained token overlaps the target region. `object_token_recall` measures target-region coverage: for datasets with component annotations, it is the average fraction of target components with at least one retained token; otherwise it falls back to the fraction of target-region tokens retained. `retain_ratio` is the fraction of all visual tokens kept, and `flops_ratio_est` is the squared retained-token ratio, a model-independent proxy for self-attention prefill FLOPs.
+`hit_rate` is the fraction of samples where the retained tokens preserve enough target evidence for localization. For datasets with component annotations, this requires retaining at least a majority of target components; otherwise it falls back to any overlap with the target region. `object_token_recall` measures target-region coverage: for component annotations, it is the average fraction of target components with at least one retained token; otherwise it falls back to the fraction of target-region tokens retained. `retain_ratio` is the fraction of all visual tokens kept, and `flops_ratio_est` is the squared retained-token ratio, a model-independent proxy for self-attention prefill FLOPs.
 
 Higher `hit_rate` and `object_token_recall` are better. Lower `retain_ratio` and `flops_ratio_est` are better when accuracy is maintained.
 

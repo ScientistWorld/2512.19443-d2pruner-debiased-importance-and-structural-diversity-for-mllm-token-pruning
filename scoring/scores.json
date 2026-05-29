@@ -5,20 +5,20 @@
         "d2pruner": {
           "hit_rate": 1.0,
           "object_token_recall": 1.0,
-          "retain_ratio": 0.1006944444444446,
-          "flops_ratio_est": 0.01013937114197534
+          "retain_ratio": 0.10069444444444445,
+          "flops_ratio_est": 0.01013937114197531
         },
         "dart_like": {
-          "hit_rate": 0.9333333333333333,
-          "object_token_recall": 0.46111111111111114,
-          "retain_ratio": 0.1006944444444446,
-          "flops_ratio_est": 0.01013937114197534
+          "hit_rate": 0.4083333333333333,
+          "object_token_recall": 0.4611111111111111,
+          "retain_ratio": 0.10069444444444445,
+          "flops_ratio_est": 0.01013937114197531
         },
         "fastv": {
-          "hit_rate": 0.9166666666666666,
+          "hit_rate": 0.44166666666666665,
           "object_token_recall": 0.4666666666666667,
-          "retain_ratio": 0.1006944444444446,
-          "flops_ratio_est": 0.01013937114197534
+          "retain_ratio": 0.10069444444444445,
+          "flops_ratio_est": 0.01013937114197531
         }
       }
     }
