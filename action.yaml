@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Core claim reproduced and validated on the packaged synthetic localization benchmark. The environment implements D2Pruner's debiased importance plus structural diversity selection and compares it against raw-attention and diversity-only baselines under the same 10% token budget."
+notes: "CPU container test for the expanded reproduction. Runs bottom-bias and periphery-bias synthetic localization settings, evaluates D2Pruner plus FastV and DART-like baselines, and validates the two-experiment scores schema."

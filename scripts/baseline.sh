@@ -18,8 +18,10 @@ set -e
 cd /home/user
 
 name="${1:-fastv}"
+dataset="${DATASET_PATH:-data/grid_localization.jsonl}"
+checkpoint_dir="${CHECKPOINT_DIR:-checkpoints}"
 python -m baseline.run_baseline \
   --name "$name" \
-  --input data/grid_localization.jsonl \
-  --output "checkpoints/${name}_predictions.jsonl" \
+  --input "$dataset" \
+  --output "${checkpoint_dir}/${name}_predictions.jsonl" \
   --retain-ratio 0.1

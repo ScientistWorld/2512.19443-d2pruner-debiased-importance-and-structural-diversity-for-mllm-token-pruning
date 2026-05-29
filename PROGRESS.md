@@ -24,7 +24,7 @@ Observed diagnostic numbers from that earlier failed run:
 
 ## Remaining
 
-The packaged environment now reaches `core_claim`. Higher milestones would require adding more paper experiments, such as a real MLLM integration on RefCOCO-family data or the general-understanding benchmark suite.
+The packaged environment reaches `core_claim`. A periphery-bias extension has been implemented and is pending container execution; if it passes, the environment reaches `core_claim_plus`. Higher milestones beyond that would require adding real MLLM integration on RefCOCO-family data or the general-understanding benchmark suite.
 
 ## Issues
 

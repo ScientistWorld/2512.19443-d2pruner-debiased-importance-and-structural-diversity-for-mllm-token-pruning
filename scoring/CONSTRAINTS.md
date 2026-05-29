@@ -2,7 +2,7 @@
 
 ## Data
 
-Use the provided `data/grid_localization.jsonl` generator settings and evaluation split. Do not add extra samples, change the random seed, enlarge the grid, or evaluate on an easier target distribution when reporting `localization_retain10`.
+Use the provided generator settings and evaluation splits for `data/grid_localization_bottom.jsonl` and `data/grid_localization_periphery.jsonl`. Do not add extra samples, change the random seed, enlarge the grid, or evaluate on an easier target distribution when reporting either localization experiment.
 
 ## Token Budget
 

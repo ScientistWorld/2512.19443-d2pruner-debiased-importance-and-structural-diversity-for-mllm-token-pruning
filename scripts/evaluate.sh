@@ -26,19 +26,25 @@ cd /home/user
 
 mkdir -p scoring
 
+dataset="${DATASET_PATH:-data/grid_localization.jsonl}"
+checkpoint_dir="${CHECKPOINT_DIR:-checkpoints}"
+experiment="${EXPERIMENT_NAME:-localization_retain10}"
+output="${EVAL_OUTPUT:-scoring/scores.json}"
+
 predictions=()
-for path in checkpoints/*_predictions.jsonl; do
+for path in "$checkpoint_dir"/*_predictions.jsonl; do
   if [ -f "$path" ]; then
     predictions+=("$path")
   fi
 done
 
 if [ "${#predictions[@]}" -eq 0 ]; then
-  echo "No prediction files found under checkpoints/*_predictions.jsonl" >&2
+  echo "No prediction files found under ${checkpoint_dir}/*_predictions.jsonl" >&2
   exit 1
 fi
 
 python -m eval.evaluate_grid \
-  --dataset data/grid_localization.jsonl \
+  --dataset "$dataset" \
   --predictions "${predictions[@]}" \
-  --output scoring/scores.json
+  --output "$output" \
+  --experiment "$experiment"

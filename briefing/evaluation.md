@@ -14,4 +14,4 @@ This reproduction uses a controlled synthetic token-grid localization benchmark 
 
 ## Evaluation Protocol
 
-Run `bash scripts/reproduce.sh` to generate the benchmark data, produce baseline and method predictions, and write `scoring/scores.json`. Run `bash scripts/evaluate.sh` to rescore existing prediction files under `checkpoints/*_predictions.jsonl`.
+Run `bash scripts/reproduce.sh` to generate the bottom-bias and periphery-bias benchmark data, produce baseline and method predictions, and write `scoring/scores.json`. Run `bash scripts/evaluate.sh` to rescore existing prediction files under `checkpoints/*_predictions.jsonl`, or set `DATASET_PATH`, `CHECKPOINT_DIR`, and `EXPERIMENT_NAME` to evaluate a specific split.

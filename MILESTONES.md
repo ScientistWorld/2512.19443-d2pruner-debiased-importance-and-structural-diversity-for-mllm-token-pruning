@@ -18,6 +18,11 @@
 - D2Pruner retained 10.07% of tokens and achieved `hit_rate=1.000` and `object_token_recall=1.000` on the synthetic localization benchmark.
 - Raw-attention and diversity-only baselines used the same retained-token/FLOPs budget but reached `object_token_recall=0.467` and `0.461`, respectively.
 
+### [2026-05-29 07:15] - core_claim
+- Audited the existing implementation, evaluator, scripts, and documentation after continuation reset.
+- Confirmed the method is a real D2Pruner implementation rather than a surrogate: debiased relative attention, hybrid semantic/spatial adjacency, and greedy MIS-style selection are present.
+- Added a second planned localization experiment for periphery positional bias; a CPU test job is being submitted before claiming `core_claim_plus`.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.
 - Higher milestones would require adding real 7B-8B MLLM integrations and the full RefCOCO/general-understanding benchmark matrix.

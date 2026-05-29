@@ -10,9 +10,13 @@ set -e
 
 cd /home/user
 
+dataset="${DATASET_PATH:-data/grid_localization.jsonl}"
+checkpoint_dir="${CHECKPOINT_DIR:-checkpoints}"
+output="${OUTPUT_PATH:-${checkpoint_dir}/d2pruner_predictions.jsonl}"
+
 python -m method.run_d2pruner \
-  --input data/grid_localization.jsonl \
-  --output checkpoints/d2pruner_predictions.jsonl \
+  --input "$dataset" \
+  --output "$output" \
   --retain-ratio 0.1 \
   --alpha 0.5 \
   --theta-sim 0.8 \

@@ -20,4 +20,5 @@ set -e
 cd /home/user
 
 mkdir -p data/downloads
-python -m data.synthetic_grid --output data/grid_localization.jsonl --samples 120 --bias-mode bottom
+python -m data.synthetic_grid --output data/grid_localization_bottom.jsonl --samples 120 --bias-mode bottom
+python -m data.synthetic_grid --output data/grid_localization_periphery.jsonl --samples 120 --bias-mode periphery

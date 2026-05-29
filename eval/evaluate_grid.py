@@ -10,10 +10,10 @@ def load_jsonl(path: Path) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def evaluate_predictions(dataset_path: Path, prediction_paths: list[Path], output_path: Path) -> dict:
+def evaluate_predictions(dataset_path: Path, prediction_paths: list[Path], output_path: Path, experiment: str) -> dict:
     samples = load_jsonl(dataset_path)
     experiments = {
-        "localization_retain10": {
+        experiment: {
             "results": {}
         }
     }
@@ -42,7 +42,7 @@ def evaluate_predictions(dataset_path: Path, prediction_paths: list[Path], outpu
                 hits.append(float(bool(selected & target)))
                 recalls.append(len(selected & target) / len(target))
             retain_ratios.append(len(selected) / (int(sample["height"]) * int(sample["width"])))
-        experiments["localization_retain10"]["results"][method] = {
+        experiments[experiment]["results"][method] = {
             "hit_rate": sum(hits) / len(hits),
             "object_token_recall": sum(recalls) / len(recalls),
             "retain_ratio": sum(retain_ratios) / len(retain_ratios),
@@ -59,8 +59,9 @@ def main() -> None:
     parser.add_argument("--dataset", default="data/grid_localization.jsonl")
     parser.add_argument("--predictions", nargs="+", required=True)
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument("--experiment", default="localization_retain10")
     args = parser.parse_args()
-    result = evaluate_predictions(Path(args.dataset), [Path(p) for p in args.predictions], Path(args.output))
+    result = evaluate_predictions(Path(args.dataset), [Path(p) for p in args.predictions], Path(args.output), args.experiment)
     print(json.dumps(result, indent=2))
 
 
