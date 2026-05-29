@@ -6,13 +6,15 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-dataset="${DATASET_PATH:-data/grid_localization.jsonl}"
+dataset="${DATASET_PATH:-data/grid_localization_bottom.jsonl}"
 checkpoint_dir="${CHECKPOINT_DIR:-checkpoints}"
 output="${OUTPUT_PATH:-${checkpoint_dir}/d2pruner_predictions.jsonl}"
+
+mkdir -p "$checkpoint_dir"
 
 python -m method.run_d2pruner \
   --input "$dataset" \

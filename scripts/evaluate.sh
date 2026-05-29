@@ -8,38 +8,41 @@
 # Design it so that anyone following the same output format can run
 # this script to evaluate their results.
 #
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
+# OUTPUT CONTRACT: This script writes scoring/scores.json containing
+# a JSON dict nested by experiment and method, e.g.:
+#   {"experiments": {"localization_retain10": {"results": {"d2pruner": {"hit_rate": 1.0}}}}}
+# Experiment, method, and metric names must match scoring/reference.json.
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh
+#   DATASET_PATH=data/grid_localization_periphery.jsonl \
+#     CHECKPOINT_DIR=checkpoints/periphery \
+#     EXPERIMENT_NAME=localization_periphery_retain10 \
+#     bash scripts/evaluate.sh
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-dataset="${DATASET_PATH:-data/grid_localization.jsonl}"
+dataset="${DATASET_PATH:-data/grid_localization_bottom.jsonl}"
 checkpoint_dir="${CHECKPOINT_DIR:-checkpoints}"
 experiment="${EXPERIMENT_NAME:-localization_retain10}"
 output="${EVAL_OUTPUT:-scoring/scores.json}"
 
 predictions=()
-for path in "$checkpoint_dir"/*_predictions.jsonl; do
-  if [ -f "$path" ]; then
+if [ -d "$checkpoint_dir" ]; then
+  while IFS= read -r -d '' path; do
     predictions+=("$path")
-  fi
-done
+  done < <(find "$checkpoint_dir" -type f -name '*_predictions.jsonl' -print0 | sort -z)
+fi
 
 if [ "${#predictions[@]}" -eq 0 ]; then
-  echo "No prediction files found under ${checkpoint_dir}/*_predictions.jsonl" >&2
+  echo "No prediction files found under ${checkpoint_dir}/**/*_predictions.jsonl" >&2
   exit 1
 fi
 
