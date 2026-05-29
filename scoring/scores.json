@@ -31,14 +31,14 @@
           "flops_ratio_est": 0.01013937114197534
         },
         "dart_like": {
-          "hit_rate": 0.9666666666666667,
-          "object_token_recall": 0.8250000000000006,
+          "hit_rate": 0.675,
+          "object_token_recall": 0.5749999999999997,
           "retain_ratio": 0.1006944444444446,
           "flops_ratio_est": 0.01013937114197534
         },
         "fastv": {
-          "hit_rate": 0.975,
-          "object_token_recall": 0.8611111111111117,
+          "hit_rate": 0.6583333333333333,
+          "object_token_recall": 0.5805555555555554,
           "retain_ratio": 0.1006944444444446,
           "flops_ratio_est": 0.01013937114197534
         }
