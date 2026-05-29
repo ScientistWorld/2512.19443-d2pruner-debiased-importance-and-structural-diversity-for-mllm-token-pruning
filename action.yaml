@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "CPU test job: rerun the corrected synthetic D2Pruner reproduction, regenerate scores without diagnostic-only methods, and validate comparison."
+action: done
+milestone: core_claim
+notes: "Core claim reproduced on the packaged synthetic localization benchmark: D2Pruner covers all target components at the same 10% token/FLOPs constraint where baselines cover less than half."

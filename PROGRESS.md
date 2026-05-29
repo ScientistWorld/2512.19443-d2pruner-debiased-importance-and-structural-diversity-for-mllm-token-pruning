@@ -8,9 +8,15 @@ The reusable benchmark is a synthetic token-grid localization task in `data/synt
 
 ## Results
 
-The first CPU test job executed D2Pruner and wrote predictions/scores, reaching `method_runs`. It failed validation because a diagnostic DI-only ablation prediction was included in `scores.json` but was not listed in the paper-number reference schema.
+The corrected CPU test job completed successfully and `python validate.py --compare` passed. On the synthetic localization benchmark, D2Pruner preserved all target components under the same 10.07% retained-token budget used by the baselines:
 
-Observed diagnostic numbers from that failed run on the first synthetic benchmark:
+- `d2pruner`: `hit_rate=1.000`, `object_token_recall=1.000`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
+- `fastv`: `hit_rate=0.917`, `object_token_recall=0.467`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
+- `dart_like`: `hit_rate=0.933`, `object_token_recall=0.461`, `retain_ratio=0.1007`, `flops_ratio_est=0.0101`
+
+An earlier CPU test job also executed D2Pruner and wrote predictions/scores, reaching `method_runs`, but failed validation because a diagnostic DI-only ablation prediction was included in `scores.json` without a corresponding paper-number reference entry.
+
+Observed diagnostic numbers from that earlier failed run:
 
 - `d2pruner`: `hit_rate=1.0`, `object_token_recall=0.776`, `retain_ratio=0.1007`
 - `fastv`: `hit_rate=0.447`, `object_token_recall=0.349`, `retain_ratio=0.1007`
@@ -18,11 +24,11 @@ Observed diagnostic numbers from that failed run on the first synthetic benchmar
 
 ## Remaining
 
-Run the corrected `scripts/run.sh`, inspect `scoring/scores.json`, and update to `core_claim` if D2Pruner outperforms the schema-listed baselines on the component-coverage localization benchmark while preserving the 10% token budget.
+The packaged environment now reaches `core_claim`. Higher milestones would require adding more paper experiments, such as a real MLLM integration on RefCOCO-family data or the general-understanding benchmark suite.
 
 ## Issues
 
-The full paper evaluation uses multiple 7B-8B MLLMs and many benchmark suites. This reproduction uses a controlled substitute benchmark for the first milestone and documents the scale/data deviation. The first job's only hard failure was a scoring-schema mismatch, not an algorithm runtime error.
+The full paper evaluation uses multiple 7B-8B MLLMs and many benchmark suites. This reproduction uses a controlled substitute benchmark for the first milestone and documents the scale/data deviation. The first job's only hard failure was a scoring-schema mismatch, not an algorithm runtime error; the corrected job passed validation.
 
 ## Deviations from Paper
 
