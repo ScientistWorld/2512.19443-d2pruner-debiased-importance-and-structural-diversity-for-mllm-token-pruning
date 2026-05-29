@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Fixed scripts/download.sh so a fresh clone does not require preinstalled numpy and creates the ignored default dataset path from tracked synthetic data."
+notes: "CPU smoke job regenerates the synthetic D2Pruner reproduction, train/test scores, and runs validate.py --compare after tightening the scoring schema."

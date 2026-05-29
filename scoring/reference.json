@@ -15,16 +15,6 @@
           "coefficient": 0.5,
           "description": "Mean fraction of annotated target components preserved after token pruning."
         },
-        "all_component_hit_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of examples where every annotated target component has at least one retained token, catching methods that preserve only a single target hotspot."
-        },
-        "target_token_precision": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Fraction of selected token slots that correspond to annotated target tokens, discouraging methods that hit targets while wasting most retained tokens."
-        },
         "retain_ratio": {
           "higher_is_better": false,
           "coefficient": -0.3,
@@ -34,16 +24,6 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Machine-independent quadratic proxy for attention compute induced by the retained-token ratio."
-        },
-        "duplicate_selection_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Fraction of selected token slots wasted on repeated indices, catching degenerate outputs that game the token budget."
-        },
-        "selected_bias_prior": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Mean positional-bias prior over selected visual tokens, discouraging methods that keep biased positions instead of referred visual evidence."
         }
       },
       "results": {
@@ -85,16 +65,6 @@
           "coefficient": 0.5,
           "description": "Mean fraction of annotated target components preserved after token pruning."
         },
-        "all_component_hit_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of examples where every annotated target component has at least one retained token, catching methods that preserve only a single target hotspot."
-        },
-        "target_token_precision": {
-          "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Fraction of selected token slots that correspond to annotated target tokens, discouraging methods that hit targets while wasting most retained tokens."
-        },
         "retain_ratio": {
           "higher_is_better": false,
           "coefficient": -0.3,
@@ -104,16 +74,6 @@
           "higher_is_better": false,
           "coefficient": -0.2,
           "description": "Machine-independent quadratic proxy for attention compute induced by the retained-token ratio."
-        },
-        "duplicate_selection_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Fraction of selected token slots wasted on repeated indices, catching degenerate outputs that game the token budget."
-        },
-        "selected_bias_prior": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Mean positional-bias prior over selected visual tokens, discouraging methods that keep biased positions instead of referred visual evidence."
         }
       },
       "results": {

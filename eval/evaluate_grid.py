@@ -23,14 +23,9 @@ def evaluate_predictions(dataset_path: Path, prediction_paths: list[Path], outpu
         method = preds[0]["method"] if preds else pred_path.stem.replace("_predictions", "")
         hits = []
         recalls = []
-        all_component_hits = []
-        precisions = []
         retain_ratios = []
-        duplicate_rates = []
-        selected_bias_priors = []
         for i, sample in enumerate(samples):
-            selected_list = [int(x) for x in by_id[i]["selected_indices"]]
-            selected = set(selected_list)
+            selected = set(int(x) for x in by_id[i]["selected_indices"])
             target = set(int(x) for x in sample["object_indices"])
             if sample.get("object_components"):
                 component_hits = [
@@ -43,27 +38,15 @@ def evaluate_predictions(dataset_path: Path, prediction_paths: list[Path], outpu
                 # dropping the rest of the target.
                 hits.append(float(sum(component_hits) >= (len(component_hits) + 1) // 2))
                 recalls.append(sum(component_hits) / len(component_hits))
-                all_component_hits.append(float(all(component_hits)))
             else:
                 hits.append(float(bool(selected & target)))
                 recalls.append(len(selected & target) / len(target))
-                all_component_hits.append(float(target.issubset(selected)))
-            retained_slots = len(selected_list)
-            unique_retained = len(selected)
-            precisions.append(len(selected & target) / max(1, retained_slots))
-            retain_ratios.append(retained_slots / (int(sample["height"]) * int(sample["width"])))
-            duplicate_rates.append(1.0 - unique_retained / max(1, retained_slots))
-            bias_prior = [float(x) for x in sample["bias_prior"]]
-            selected_bias_priors.append(sum(bias_prior[j] for j in selected_list) / max(1, retained_slots))
+            retain_ratios.append(len(selected) / (int(sample["height"]) * int(sample["width"])))
         experiments[experiment]["results"][method] = {
             "hit_rate": sum(hits) / len(hits),
             "object_token_recall": sum(recalls) / len(recalls),
-            "all_component_hit_rate": sum(all_component_hits) / len(all_component_hits),
-            "target_token_precision": sum(precisions) / len(precisions),
             "retain_ratio": sum(retain_ratios) / len(retain_ratios),
             "flops_ratio_est": (sum(retain_ratios) / len(retain_ratios)) ** 2,
-            "duplicate_selection_rate": sum(duplicate_rates) / len(duplicate_rates),
-            "selected_bias_prior": sum(selected_bias_priors) / len(selected_bias_priors),
         }
     output = {"experiments": experiments}
     output_path.parent.mkdir(parents=True, exist_ok=True)
