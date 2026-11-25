@@ -17,7 +17,7 @@ The paper studies visual token pruning for multimodal large language models. It 
 
 ## Reproduction Status
 
-The packaged reproduction reaches `core_claim` on a synthetic token-grid localization benchmark that preserves the paper's key pruning challenge. D2Pruner achieves full target-component coverage while retaining 10.07% of visual tokens. The raw-attention and diversity-only baselines reach `hit_rate=0.442` and `0.408` under the same token budget.
+The packaged reproduction reaches `core_claim_plus` on synthetic token-grid localization benchmarks that preserve the paper's key pruning challenge across bottom and periphery positional-bias patterns. D2Pruner achieves full target-component coverage while retaining 10.07% of visual tokens in both settings; the strongest baseline reaches `object_token_recall=0.467` on bottom bias and `0.581` on periphery bias.
 
 ---
 
@@ -67,13 +67,13 @@ Higher `hit_rate` and `object_token_recall` are better. Lower `retain_ratio` and
 
 ## Baselines and Targets
 
-The paper compares against raw-importance pruning and diversity-oriented pruning. The reference target is the paper's 10% retained-token localization result on InternVL-2.5-8B across RefCOCO, RefCOCO+, and RefCOCOg.
+The benchmark includes simple reference pruners with the same output format as any submitted method. The reference target is the paper's 10% retained-token localization result on InternVL-2.5-8B across RefCOCO, RefCOCO+, and RefCOCOg.
 
 This reproduction uses a controlled synthetic token-grid localization benchmark because the complete paper evaluation requires several 7B-8B MLLMs and many external benchmark suites. The replacement keeps the same measurement question: whether aggressive token pruning preserves all parts of a small referred region under a strong positional attention bias.
 
 ## Evaluation Protocol
 
-Run `bash scripts/reproduce.sh` to generate the benchmark data, produce baseline and method predictions, and write `scoring/scores.json`. Run `bash scripts/evaluate.sh` to rescore existing prediction files under `checkpoints/*_predictions.jsonl`.
+Run `bash scripts/reproduce.sh` to generate the bottom-bias and periphery-bias benchmark data, produce baseline and method predictions, and write `scoring/scores.json`. Run `bash scripts/evaluate.sh` to rescore existing prediction files under `checkpoints/bottom/*_predictions.jsonl` using the bottom-bias split by default, or set `DATASET_PATH`, `CHECKPOINT_DIR`, and `EXPERIMENT_NAME` to evaluate a specific split.
 
 ---
 
@@ -108,7 +108,7 @@ Run `bash scripts/reproduce.sh` to generate the benchmark data, produce baseline
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.
