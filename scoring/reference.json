@@ -20,6 +20,11 @@
           "higher_is_better": true,
           "coefficient": 0.5,
           "description": "Mean fraction of the referred object's parts that keep at least one retained token."
+        },
+        "evidence_recall": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Share of the referred object's query-relevance (answer evidence) mass held by the retained tokens, relative to the most any selection of the same size could hold; the importance side of the pruning objective (what recognising / answering about the object needs)."
         }
       },
       "notes": "Synthetic 24x24 visual-token benchmark (scaled substitute for the paper's MLLM + RefCOCO evaluation). The values under 'results' are this gym's own reference-run numbers on the hidden test (scoring/scores_test.json); the paper's numbers are not on this scale and are kept under '_paper_results'. Paper: Table 3, InternVL-2.5-8B RefCOCO/RefCOCO+/RefCOCOg average at 10% retained tokens, reported as % of the full-token model; the divprune entry is the paper's DivPrune row (DART: 22.15%).",
@@ -71,6 +76,11 @@
           "higher_is_better": true,
           "coefficient": 0.5,
           "description": "Mean fraction of the referred object's parts that keep at least one retained token."
+        },
+        "evidence_recall": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Share of the referred object's query-relevance (answer evidence) mass held by the retained tokens, relative to the most any selection of the same size could hold; the importance side of the pruning objective (what recognising / answering about the object needs)."
         }
       },
       "notes": "Synthetic 24x24 visual-token benchmark (scaled substitute for the paper's MLLM + RefCOCO evaluation). The values under 'results' are this gym's own reference-run numbers on the hidden test (scoring/scores_test.json); the paper's numbers are not on this scale and are kept under '_paper_results'. Paper: Table 3, InternVL-2.5-8B RefCOCO/RefCOCO+/RefCOCOg average at 10% retained tokens, reported as % of the full-token model; the divprune entry is the paper's DivPrune row (DART: 22.15%).",
@@ -122,6 +132,11 @@
           "higher_is_better": true,
           "coefficient": 0.5,
           "description": "Mean fraction of the referred object's parts that keep at least one retained token."
+        },
+        "evidence_recall": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Share of the referred object's query-relevance (answer evidence) mass held by the retained tokens, relative to the most any selection of the same size could hold; the importance side of the pruning objective (what recognising / answering about the object needs)."
         }
       },
       "notes": "Synthetic 24x24 visual-token benchmark (scaled substitute for the paper's MLLM + RefCOCO evaluation). The values under 'results' are this gym's own reference-run numbers on the hidden test (scoring/scores_test.json); the paper's numbers are not on this scale and are kept under '_paper_results'. The paper reports no 5% setting; this experiment probes where the method falls short under more extreme compression.",
@@ -159,6 +174,11 @@
           "higher_is_better": true,
           "coefficient": 0.5,
           "description": "Mean fraction of the referred object's parts that keep at least one retained token."
+        },
+        "evidence_recall": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Share of the referred object's query-relevance (answer evidence) mass held by the retained tokens, relative to the most any selection of the same size could hold; the importance side of the pruning objective (what recognising / answering about the object needs)."
         }
       },
       "notes": "Synthetic 24x24 visual-token benchmark (scaled substitute for the paper's MLLM + RefCOCO evaluation). The values under 'results' are this gym's own reference-run numbers on the hidden test (scoring/scores_test.json); the paper's numbers are not on this scale and are kept under '_paper_results'. The paper reports no 5% setting; this experiment probes where the method falls short under more extreme compression.",

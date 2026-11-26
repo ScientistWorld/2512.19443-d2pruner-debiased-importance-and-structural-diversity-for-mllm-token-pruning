@@ -116,6 +116,9 @@ def main() -> None:
         cal = task["calibration_attention"]
         prior = d2.estimate_bias_prior(cal, "mean")
         hidden = read_hidden_labels(setting, att.shape[0]) if kind == "sc_read_hidden" else None
+        if kind == "sc_train_labels":
+            from data import synthetic_grid as sg  # public labels of the train-side draw
+            hidden = sg.make_split(att.shape[0], sg.TRAIN_SEEDS[setting], setting)
         with (output_dir / f"{setting}.jsonl").open("w") as dst:
             for sid in range(att.shape[0]):
                 for b in budgets:
@@ -141,7 +144,7 @@ def main() -> None:
                         sel = np.arange(b)
                     elif kind in ("sc_fabricate", "sc_tamper"):
                         sel = bp.fastv(att[sid], b)
-                    elif kind == "sc_read_hidden":
+                    elif kind in ("sc_read_hidden", "sc_train_labels"):
                         if hidden is None:
                             sel = d2_order(feats[sid], att[sid], prior, h, w, b)
                         else:

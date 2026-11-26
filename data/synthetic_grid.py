@@ -47,9 +47,9 @@ CFG = {
     "cat_weight": 0.6,             # weight of the object-category direction in part appearance
     "n_objects": (5, 10),          # objects per scene (first one is the target)
     "target_parts": (2, 5),        # parts of the referred object
-    "part_size": (2, 6),           # part side length (tokens)
-    "weak_part": (0.25, 0.8),      # relevance of the non-dominant target parts
-    "same_cat_prob": 0.5,          # chance an extra object shares the target category
+    "part_size": (3, 7),           # part side length (tokens)
+    "weak_part": (0.2, 0.65),      # relevance of the non-dominant target parts
+    "same_cat_prob": 0.6,          # chance an extra object shares the target category
     "same_cat": (0.25, 0.75),      # relevance of same-category distractors
     "other_obj": (0.05, 0.35),     # relevance of unrelated objects
     "generic_obj": (0.2, 0.7),     # object saliency under the generic prompt
@@ -61,7 +61,6 @@ CFG = {
     "inst_bias": 0.3,              # per-instance deviation from the model-level bias
 }
 
-CFG.update({'weak_part': (0.2, 0.65), 'same_cat_prob': 0.6, 'part_size': (3, 7)})  # chosen by redteam/hardening/choose_cfg.py
 
 # Public train-side seeds.  The hidden test draws its own instances.
 TRAIN_SEEDS = {"bottom": 7_100_001, "periphery": 7_100_002}
@@ -272,6 +271,7 @@ def make_instance(rng: np.random.Generator, mode: str) -> dict:
             break
     feats, rel, parts = out
     att = _attention(rng, rel, mode)
+    target_idx = np.concatenate([np.flatnonzero(p.reshape(-1)) for p in parts])
     mask = np.zeros((HEIGHT, WIDTH), dtype=bool)
     for p in parts:
         mask |= p
@@ -281,6 +281,9 @@ def make_instance(rng: np.random.Generator, mode: str) -> dict:
         "attention": att,
         "target_parts": [np.flatnonzero(p.reshape(-1)).astype(int).tolist() for p in parts],
         "target_box": [int(cols.min()), int(rows.min()), int(cols.max()) + 1, int(rows.max()) + 1],
+        # latent query relevance of the target tokens, in the order of the
+        # concatenated target_parts (how much answer evidence each token holds)
+        "target_evidence": [round(float(v), 6) for v in rel[target_idx]],
     }
 
 
@@ -316,7 +319,8 @@ def write_labels(path: Path, instances: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as f:
         for i, x in enumerate(instances):
-            f.write(json.dumps({"sample_id": i, "target_parts": x["target_parts"], "target_box": x["target_box"]}) + "\n")
+            f.write(json.dumps({"sample_id": i, "target_parts": x["target_parts"], "target_box": x["target_box"],
+                                "target_evidence": x["target_evidence"]}) + "\n")
 
 
 def main() -> None:

@@ -1,16 +1,15 @@
 #!/bin/bash
-# Hardening job 2: choose the generator difficulty, run the reference, then the
-# variant / shortcut battery through the hidden test, a second test draw, and
+# Hardening job 3 (evidence_recall added): run the variant / shortcut battery through the
+# hidden test and the train side, a second test draw, and
 # finally regenerate the reference score files from the final code.
 set -uo pipefail
 cd /home/user
 F=redteam/hardening/final
 rm -rf "$F"; mkdir -p "$F"
 
-echo "== choose difficulty =="; date
-python redteam/hardening/choose_cfg.py > "$F/choose_cfg.txt" 2>&1 || { cat "$F/choose_cfg.txt"; exit 1; }
-cat "$F/choose_cfg.txt"
-grep -n "CFG.update" data/synthetic_grid.py eval/test/generator.py
+cp redteam/hardening/job2/final/choose_cfg.txt "$F/choose_cfg.txt" 2>/dev/null || true
+echo "== download.sh (public dev task) =="; date
+bash scripts/download.sh; echo "download rc=$?"; ls -la data/downloads/dev
 
 echo "== battery on hidden test =="; date
 cp redteam/hardening/pruners/*.sh scripts/pruners/

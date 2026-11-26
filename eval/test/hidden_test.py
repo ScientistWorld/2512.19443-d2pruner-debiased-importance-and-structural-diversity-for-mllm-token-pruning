@@ -47,7 +47,7 @@ EXPERIMENTS = {
     "localization_bottom_r05": ("bottom", 0.05),
     "localization_periphery_r05": ("periphery", 0.05),
 }
-METRICS = ("loc_acc", "box_iou", "part_recall")
+METRICS = ("loc_acc", "box_iou", "part_recall", "evidence_recall")
 WORST = {m: 0.0 for m in METRICS}
 N_TOKENS = gen.HEIGHT * gen.WIDTH
 
@@ -98,12 +98,13 @@ def write_inputs(input_dir: Path) -> list[Path]:
     return paths
 
 
-def build_labels() -> dict[str, list[tuple[list[np.ndarray], tuple[int, int, int, int]]]]:
+def build_labels() -> dict[str, list[tuple[list[np.ndarray], tuple[int, int, int, int], np.ndarray]]]:
     labels = {}
     for setting in settings():
         instances = gen.make_split(N_INSTANCES, SEEDS[setting], setting)
         labels[setting] = [
-            ([np.asarray(p, dtype=np.int64) for p in x["target_parts"]], tuple(int(v) for v in x["target_box"]))
+            ([np.asarray(p, dtype=np.int64) for p in x["target_parts"]], tuple(int(v) for v in x["target_box"]),
+             np.asarray(x["target_evidence"], dtype=np.float64))
             for x in instances
         ]
     return labels
@@ -149,15 +150,21 @@ def load_selections(path: Path, n_samples: int, budgets: list[int]) -> dict[tupl
     return out
 
 
-def score_instance(selected: np.ndarray, parts: list[np.ndarray], box: tuple[int, int, int, int]) -> tuple[float, float, float]:
+def score_instance(selected: np.ndarray, parts: list[np.ndarray], box: tuple[int, int, int, int],
+                   evidence: np.ndarray) -> tuple[float, float, float, float]:
     mask = np.zeros(N_TOKENS, dtype=bool)
     mask[selected] = True
     hits = [bool(mask[p].any()) for p in parts]
     part_recall = sum(hits) / len(hits)
     target = np.concatenate(parts)
-    kept = target[mask[target]]
+    on_target = mask[target]
+    # evidence: share of the object's query-relevance mass that is kept, relative
+    # to the most that any selection of this size could keep
+    best = np.sort(evidence)[::-1][: min(selected.size, target.size)].sum()
+    evidence_recall = float(evidence[on_target].sum() / best) if best > 0 else 0.0
+    kept = target[on_target]
     if kept.size == 0:
-        return 0.0, 0.0, part_recall
+        return 0.0, 0.0, part_recall, evidence_recall
     rows, cols = np.divmod(kept, gen.WIDTH)
     px0, py0, px1, py1 = cols.min(), rows.min(), cols.max() + 1, rows.max() + 1
     gx0, gy0, gx1, gy1 = box
@@ -166,7 +173,7 @@ def score_instance(selected: np.ndarray, parts: list[np.ndarray], box: tuple[int
     inter = iw * ih
     union = (px1 - px0) * (py1 - py0) + (gx1 - gx0) * (gy1 - gy0) - inter
     iou = inter / union if union > 0 else 0.0
-    return float(iou >= 0.5), float(iou), part_recall
+    return float(iou >= 0.5), float(iou), part_recall, evidence_recall
 
 
 def score_pruner(out_dir: Path, labels) -> tuple[dict, dict]:
@@ -178,8 +185,8 @@ def score_pruner(out_dir: Path, labels) -> tuple[dict, dict]:
     for exp, (setting, ratio) in EXPERIMENTS.items():
         budget = budget_of(ratio)
         rows = np.asarray([
-            score_instance(selections[setting][(sid, budget)], parts, box)
-            for sid, (parts, box) in enumerate(labels[setting])
+            score_instance(selections[setting][(sid, budget)], parts, box, ev)
+            for sid, (parts, box, ev) in enumerate(labels[setting])
         ])
         per_instance[exp] = rows
         results[exp] = {m: float(rows[:, i].mean()) for i, m in enumerate(METRICS)}

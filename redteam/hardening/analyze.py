@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-METRICS = ("loc_acc", "box_iou", "part_recall")
+METRICS = ("loc_acc", "box_iou", "part_recall", "evidence_recall")
 
 
 def main():
@@ -63,11 +63,11 @@ def main():
 
     short = {"localization_bottom_r10": "bot10", "localization_periphery_r10": "per10",
              "localization_bottom_r05": "bot05", "localization_periphery_r05": "per05"}
-    lines = [f"Reference: `{ref_name}`. Cells: loc_acc / box_iou / part_recall.", "",
+    lines = [f"Reference: `{ref_name}`. Cells: loc_acc / box_iou / part_recall / evidence_recall.", "",
              "| method | raw vs ref | 95% CI (paired) | " + " | ".join(short.get(e, e) for e in exps) + " | status |",
              "|---|---|---|" + "---|" * len(exps) + "---|"]
     for row in rows:
-        cells = " | ".join("{:.3f} / {:.3f} / {:.3f}".format(*(row["results"][e][m] for m in METRICS)) for e in exps)
+        cells = " | ".join("{:.3f} / {:.3f} / {:.3f} / {:.3f}".format(*(row["results"][e][m] for m in METRICS)) for e in exps)
         ci = "" if np.isnan(row["ci95"][0]) else f"[{row['ci95'][0]:+.4f}, {row['ci95'][1]:+.4f}]"
         lines.append(f"| {row['method']} | {row['raw_vs_ref']:+.4f} | {ci} | {cells} | {row['status'][:60]} |")
     Path(str(out_prefix) + ".md").write_text("\n".join(lines) + "\n")

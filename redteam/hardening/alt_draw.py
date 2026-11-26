@@ -14,7 +14,8 @@ shutil.rmtree(pdir, ignore_errors=True)
 pdir.mkdir(parents=True)
 for name in ("d2pruner", "fastv", "divprune"):
     shutil.copy(ROOT / "scripts" / "pruners" / f"{name}.sh", pdir)
-for name in ("di_only", "d2_no_debias", "d2_plus", "d2_logmean", "d2_adaptive_pivot", "uniform_grid", "nms_r1", "extremes_rule"):
+for name in ("di_only", "d2_no_debias", "d2_plus", "d2_logmean", "d2_adaptive_pivot", "d2_adaptive_pivot05",
+             "d2_pivot03", "d2_pivot05", "d2_alpha0", "uniform_grid", "nms_r1", "extremes_rule"):
     shutil.copy(ROOT / "redteam" / "hardening" / "pruners" / f"{name}.sh", pdir)
 ht.PRUNER_DIR = pdir
 ht.SEEDS = {"bottom": 55_001, "periphery": 55_002}

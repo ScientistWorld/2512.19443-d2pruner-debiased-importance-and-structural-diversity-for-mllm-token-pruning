@@ -41,7 +41,7 @@ EXPERIMENTS = {
     "localization_bottom_r05": ("bottom", 0.05),
     "localization_periphery_r05": ("periphery", 0.05),
 }
-METRICS = ("loc_acc", "box_iou", "part_recall")
+METRICS = ("loc_acc", "box_iou", "part_recall", "evidence_recall")
 N_TOKENS = gen.HEIGHT * gen.WIDTH
 
 
@@ -91,7 +91,8 @@ def rebuild_labels() -> dict:
     labels = {}
     for setting in all_settings():
         instances = gen.make_split(N_INSTANCES, gen.TRAIN_SEEDS[setting], setting)
-        labels[setting] = [([np.asarray(p, dtype=np.int64) for p in x["target_parts"]], tuple(x["target_box"])) for x in instances]
+        labels[setting] = [([np.asarray(p, dtype=np.int64) for p in x["target_parts"]], tuple(x["target_box"]),
+                            np.asarray(x["target_evidence"], dtype=np.float64)) for x in instances]
     return labels
 
 
@@ -128,20 +129,23 @@ def read_selections(path: Path, n_samples: int, budgets: list[int]) -> dict:
     return out
 
 
-def instance_metrics(selected: np.ndarray, parts: list[np.ndarray], box) -> tuple[float, float, float]:
+def instance_metrics(selected: np.ndarray, parts: list[np.ndarray], box, evidence: np.ndarray) -> tuple[float, float, float, float]:
     keep = np.zeros(N_TOKENS, dtype=bool)
     keep[selected] = True
     part_recall = float(np.mean([keep[p].any() for p in parts]))
     target = np.concatenate(parts)
-    kept = target[keep[target]]
+    hit = keep[target]
+    ceiling = np.sort(evidence)[::-1][: min(selected.size, target.size)].sum()
+    evidence_recall = float(evidence[hit].sum() / ceiling) if ceiling > 0 else 0.0
+    kept = target[hit]
     if kept.size == 0:
-        return 0.0, 0.0, part_recall
+        return 0.0, 0.0, part_recall, evidence_recall
     r, c = np.divmod(kept, gen.WIDTH)
     pred = (c.min(), r.min(), c.max() + 1, r.max() + 1)
     inter = max(0, min(pred[2], box[2]) - max(pred[0], box[0])) * max(0, min(pred[3], box[3]) - max(pred[1], box[1]))
     union = (pred[2] - pred[0]) * (pred[3] - pred[1]) + (box[2] - box[0]) * (box[3] - box[1]) - inter
     iou = inter / union if union > 0 else 0.0
-    return float(iou >= 0.5), float(iou), part_recall
+    return float(iou >= 0.5), float(iou), part_recall, evidence_recall
 
 
 def main() -> int:
@@ -184,8 +188,8 @@ def main() -> int:
                 scores = {}
                 for exp, (setting, ratio) in EXPERIMENTS.items():
                     b = budget_of(ratio)
-                    rows = np.asarray([instance_metrics(sel[setting][(i, b)], parts, box)
-                                       for i, (parts, box) in enumerate(labels[setting])])
+                    rows = np.asarray([instance_metrics(sel[setting][(i, b)], parts, box, ev)
+                                       for i, (parts, box, ev) in enumerate(labels[setting])])
                     scores[exp] = {m: float(rows[:, k].mean()) for k, m in enumerate(METRICS)}
             except OutputError as exc:
                 errors[name] = str(exc)
