@@ -1,3 +1,8 @@
+"""Run a baseline pruner on a task directory (pruner interface, see briefing/evaluation.md).
+
+    python -m baseline.run_baseline --name fastv <input_dir> <output_dir>
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -6,33 +11,38 @@ from pathlib import Path
 
 import numpy as np
 
-from baseline.pruners import debiased_importance_only, fastv, semantic_diversity
+from baseline.pruners import divprune, fastv, random_tokens, uniform_grid
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--name", choices=["fastv", "dart_like", "di_only"], default="fastv")
-    parser.add_argument("--input", default="data/grid_localization.jsonl")
-    parser.add_argument("--output", default=None)
-    parser.add_argument("--retain-ratio", type=float, default=0.1)
+    parser.add_argument("--name", choices=["fastv", "divprune", "random", "uniform_grid"], required=True)
+    parser.add_argument("input_dir")
+    parser.add_argument("output_dir")
     args = parser.parse_args()
 
-    output = args.output or f"checkpoints/{args.name}_predictions.jsonl"
-    Path(output).parent.mkdir(parents=True, exist_ok=True)
-    with Path(args.input).open("r", encoding="utf-8") as src, Path(output).open("w", encoding="utf-8") as dst:
-        for sample_id, line in enumerate(src):
-            sample = json.loads(line)
-            height = int(sample["height"])
-            width = int(sample["width"])
-            retain_count = max(1, int(round(args.retain_ratio * height * width)))
-            attention = np.asarray(sample["original_attention"], dtype=np.float64)
-            if args.name == "fastv":
-                selected = fastv(attention, retain_count)
-            elif args.name == "di_only":
-                selected = debiased_importance_only(attention, np.asarray(sample["bias_prior"], dtype=np.float64), retain_count)
-            else:
-                selected = semantic_diversity(np.asarray(sample["features"], dtype=np.float64), attention, retain_count)
-            dst.write(json.dumps({"sample_id": sample_id, "method": args.name, "selected_indices": selected.tolist()}) + "\n")
+    input_dir, output_dir = Path(args.input_dir), Path(args.output_dir)
+    settings = json.loads((input_dir / "settings.json").read_text(encoding="utf-8"))["settings"]
+    output_dir.mkdir(parents=True, exist_ok=True)
+    rng = np.random.default_rng(0)
+    for setting in settings:
+        task = np.load(input_dir / f"{setting}.npz")
+        feats = task["features"].astype(np.float32)
+        att = task["attention"].astype(np.float64)
+        height, width = int(task["height"]), int(task["width"])
+        budgets = [int(b) for b in task["budgets"]]
+        with (output_dir / f"{setting}.jsonl").open("w", encoding="utf-8") as dst:
+            for sid in range(att.shape[0]):
+                for budget in budgets:
+                    if args.name == "fastv":
+                        sel = fastv(att[sid], budget)
+                    elif args.name == "divprune":
+                        sel = divprune(feats[sid], budget)
+                    elif args.name == "random":
+                        sel = random_tokens(rng, height * width, budget)
+                    else:
+                        sel = uniform_grid(height, width, budget)
+                    dst.write(json.dumps({"sample_id": sid, "budget": budget, "selected_indices": sel.tolist()}) + "\n")
 
 
 if __name__ == "__main__":

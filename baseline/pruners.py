@@ -1,49 +1,52 @@
-"""Baseline token-pruning methods used to validate the benchmark."""
+"""Baseline visual-token pruners (same interface as any submitted method)."""
 
 from __future__ import annotations
 
 import numpy as np
 
 
-def debiased_importance(original_attention: np.ndarray, bias_prior: np.ndarray, eps: float = 1e-7) -> np.ndarray:
-    return np.asarray(original_attention, dtype=np.float64) / (np.asarray(bias_prior, dtype=np.float64) + eps)
+def fastv(attention: np.ndarray, budget: int) -> np.ndarray:
+    """FastV-style importance pruning: keep the tokens with the highest raw attention."""
+    return np.argsort(-np.asarray(attention, dtype=np.float64), kind="stable")[:budget].astype(np.int64)
 
 
-def cosine_similarity_matrix(features: np.ndarray) -> np.ndarray:
+def divprune(features: np.ndarray, budget: int) -> np.ndarray:
+    """DivPrune-style diversity pruning (greedy max-min diversity in cosine distance).
+
+    The first token is the one whose nearest neighbour is farthest away; each
+    further token maximises its minimum cosine distance to the kept set.  No
+    attention or position is used.
+    """
     feats = np.asarray(features, dtype=np.float64)
     feats = feats / np.maximum(np.linalg.norm(feats, axis=1, keepdims=True), 1e-12)
-    return feats @ feats.T
-
-
-def fastv(original_attention: np.ndarray, retain_count: int) -> np.ndarray:
-    """Importance-only pruning using raw attention scores."""
-    return np.argsort(-np.asarray(original_attention))[:retain_count].astype(np.int64)
-
-
-def debiased_importance_only(original_attention: np.ndarray, bias_prior: np.ndarray, retain_count: int) -> np.ndarray:
-    """Ablation: use debiased attention but no structural diversity."""
-    scores = debiased_importance(original_attention, bias_prior)
-    return np.argsort(-scores)[:retain_count].astype(np.int64)
-
-
-def semantic_diversity(features: np.ndarray, original_attention: np.ndarray, retain_count: int) -> np.ndarray:
-    """Diversity baseline similar in spirit to feature-only duplicate-aware pruning.
-
-    It uses raw attention for the first pivot and then greedily selects tokens
-    with high raw attention and low maximum cosine similarity to already kept
-    tokens, without debiasing or spatial graph structure.
-    """
-    sim = cosine_similarity_matrix(features)
-    attention = np.asarray(original_attention, dtype=np.float64)
-    selected = [int(attention.argmax())]
-    available = np.ones(len(attention), dtype=bool)
-    available[selected[0]] = False
-    while len(selected) < retain_count and available.any():
-        max_sim = sim[:, selected].max(axis=1)
-        score = attention * (1.0 - (max_sim + 1.0) / 2.0)
-        score = np.where(available, score, -np.inf)
-        node = int(score.argmax())
+    dist = 1.0 - feats @ feats.T
+    n = dist.shape[0]
+    np.fill_diagonal(dist, np.inf)
+    first = int(np.argmax(dist.min(axis=1)))
+    np.fill_diagonal(dist, 0.0)
+    selected = [first]
+    chosen = np.zeros(n, dtype=bool)
+    chosen[first] = True
+    min_dist = dist[first].copy()
+    while len(selected) < budget:
+        cand = np.where(chosen, -np.inf, min_dist)
+        node = int(np.argmax(cand))
         selected.append(node)
-        available[node] = False
-    return np.array(selected, dtype=np.int64)
+        chosen[node] = True
+        min_dist = np.minimum(min_dist, dist[node])
+    return np.asarray(selected, dtype=np.int64)
 
+
+def random_tokens(rng: np.random.Generator, n_tokens: int, budget: int) -> np.ndarray:
+    return np.sort(rng.choice(n_tokens, size=budget, replace=False)).astype(np.int64)
+
+
+def uniform_grid(height: int, width: int, budget: int) -> np.ndarray:
+    """Content-agnostic, evenly spread tokens (exactly ``budget`` of them)."""
+    pos = (np.arange(budget) + 0.5) * (height * width) / budget
+    # stagger rows so that the lattice is spread in both directions
+    idx = np.unique(np.floor(pos).astype(np.int64))
+    if len(idx) < budget:
+        rest = np.setdiff1d(np.arange(height * width), idx)[: budget - len(idx)]
+        idx = np.concatenate([idx, rest])
+    return np.sort(idx[:budget])
