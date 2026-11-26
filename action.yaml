@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Hardening job 2: pick generator difficulty by fixed criteria, run reference + 24-pruner variant/shortcut battery through the hidden test (and train side), second hidden-test draw, then regenerate reference scores end to end and validate"
+notes: "Hardening job 3: evidence_recall metric added; rerun reference + variant/shortcut battery through hidden test and train side, second draw, reproduce end to end, validate"

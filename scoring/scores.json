@@ -20,17 +20,20 @@
         "d2pruner": {
           "loc_acc": 0.916,
           "box_iou": 0.8187756013162607,
-          "part_recall": 0.9073333333333332
+          "part_recall": 0.9073333333333332,
+          "evidence_recall": 0.664637664279036
         },
         "divprune": {
           "loc_acc": 0.73,
           "box_iou": 0.6017976498339441,
-          "part_recall": 0.9963333333333333
+          "part_recall": 0.9963333333333333,
+          "evidence_recall": 0.11176385877037187
         },
         "fastv": {
           "loc_acc": 0.544,
           "box_iou": 0.5617123015446553,
-          "part_recall": 0.6581666666666668
+          "part_recall": 0.6581666666666668,
+          "evidence_recall": 0.6433458830628959
         }
       }
     },
@@ -39,17 +42,20 @@
         "d2pruner": {
           "loc_acc": 0.926,
           "box_iou": 0.8200034507868275,
-          "part_recall": 0.9156666666666667
+          "part_recall": 0.9156666666666667,
+          "evidence_recall": 0.6635611073848222
         },
         "divprune": {
           "loc_acc": 0.724,
           "box_iou": 0.6139312323162649,
-          "part_recall": 0.9933333333333334
+          "part_recall": 0.9933333333333334,
+          "evidence_recall": 0.11316494812441288
         },
         "fastv": {
           "loc_acc": 0.488,
           "box_iou": 0.5122060269350259,
-          "part_recall": 0.6358333333333333
+          "part_recall": 0.6358333333333333,
+          "evidence_recall": 0.585683297387501
         }
       }
     },
@@ -58,17 +64,20 @@
         "d2pruner": {
           "loc_acc": 0.552,
           "box_iou": 0.5505976650481482,
-          "part_recall": 0.6786666666666665
+          "part_recall": 0.6786666666666665,
+          "evidence_recall": 0.6314082172940865
         },
         "divprune": {
           "loc_acc": 0.178,
           "box_iou": 0.27978265038168976,
-          "part_recall": 0.7363333333333333
+          "part_recall": 0.7363333333333333,
+          "evidence_recall": 0.060983841486392035
         },
         "fastv": {
           "loc_acc": 0.24,
           "box_iou": 0.34356643542215926,
-          "part_recall": 0.49483333333333335
+          "part_recall": 0.49483333333333335,
+          "evidence_recall": 0.6172522821459866
         }
       }
     },
@@ -77,17 +86,20 @@
         "d2pruner": {
           "loc_acc": 0.572,
           "box_iou": 0.5585304637370005,
-          "part_recall": 0.6961666666666667
+          "part_recall": 0.6961666666666667,
+          "evidence_recall": 0.6215460719077056
         },
         "divprune": {
           "loc_acc": 0.258,
           "box_iou": 0.31661971244673665,
-          "part_recall": 0.78
+          "part_recall": 0.78,
+          "evidence_recall": 0.06680895500268318
         },
         "fastv": {
           "loc_acc": 0.198,
           "box_iou": 0.31960120345153853,
-          "part_recall": 0.468
+          "part_recall": 0.468,
+          "evidence_recall": 0.5609575189206425
         }
       }
     }
