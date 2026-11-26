@@ -11,125 +11,83 @@
     "status": {
       "d2pruner": "ok",
       "divprune": "ok",
-      "fastv": "ok",
-      "zz_bad_budget": "failed: bottom.jsonl:1: need exactly 29 distinct indices",
-      "zz_crash": "failed: exit code 3"
+      "fastv": "ok"
     }
   },
   "experiments": {
     "localization_bottom_r10": {
       "results": {
         "d2pruner": {
-          "loc_acc": 1.0,
-          "box_iou": 0.9348782904127958,
-          "part_recall": 0.9846666666666667
+          "loc_acc": 0.916,
+          "box_iou": 0.8187756013162607,
+          "part_recall": 0.9073333333333332
         },
         "divprune": {
-          "loc_acc": 0.894,
-          "box_iou": 0.7285375642562363,
-          "part_recall": 1.0
+          "loc_acc": 0.73,
+          "box_iou": 0.6017976498339441,
+          "part_recall": 0.9963333333333333
         },
         "fastv": {
-          "loc_acc": 0.88,
-          "box_iou": 0.8097377353034172,
-          "part_recall": 0.8736666666666666
-        },
-        "zz_bad_budget": {
-          "loc_acc": 0.0,
-          "box_iou": 0.0,
-          "part_recall": 0.0
-        },
-        "zz_crash": {
-          "loc_acc": 0.0,
-          "box_iou": 0.0,
-          "part_recall": 0.0
+          "loc_acc": 0.544,
+          "box_iou": 0.5617123015446553,
+          "part_recall": 0.6581666666666668
         }
       }
     },
     "localization_periphery_r10": {
       "results": {
         "d2pruner": {
-          "loc_acc": 0.998,
-          "box_iou": 0.944685442718657,
-          "part_recall": 0.9816666666666666
+          "loc_acc": 0.926,
+          "box_iou": 0.8200034507868275,
+          "part_recall": 0.9156666666666667
         },
         "divprune": {
-          "loc_acc": 0.878,
-          "box_iou": 0.7347743703364537,
-          "part_recall": 1.0
+          "loc_acc": 0.724,
+          "box_iou": 0.6139312323162649,
+          "part_recall": 0.9933333333333334
         },
         "fastv": {
-          "loc_acc": 0.884,
-          "box_iou": 0.8242549647134172,
-          "part_recall": 0.8765
-        },
-        "zz_bad_budget": {
-          "loc_acc": 0.0,
-          "box_iou": 0.0,
-          "part_recall": 0.0
-        },
-        "zz_crash": {
-          "loc_acc": 0.0,
-          "box_iou": 0.0,
-          "part_recall": 0.0
+          "loc_acc": 0.488,
+          "box_iou": 0.5122060269350259,
+          "part_recall": 0.6358333333333333
         }
       }
     },
     "localization_bottom_r05": {
       "results": {
         "d2pruner": {
-          "loc_acc": 0.95,
-          "box_iou": 0.8250482813263635,
-          "part_recall": 0.919
+          "loc_acc": 0.552,
+          "box_iou": 0.5505976650481482,
+          "part_recall": 0.6786666666666665
         },
         "divprune": {
-          "loc_acc": 0.476,
-          "box_iou": 0.47651968044330817,
-          "part_recall": 1.0
+          "loc_acc": 0.178,
+          "box_iou": 0.27978265038168976,
+          "part_recall": 0.7363333333333333
         },
         "fastv": {
-          "loc_acc": 0.636,
-          "box_iou": 0.6123423788712937,
-          "part_recall": 0.7108333333333333
-        },
-        "zz_bad_budget": {
-          "loc_acc": 0.0,
-          "box_iou": 0.0,
-          "part_recall": 0.0
-        },
-        "zz_crash": {
-          "loc_acc": 0.0,
-          "box_iou": 0.0,
-          "part_recall": 0.0
+          "loc_acc": 0.24,
+          "box_iou": 0.34356643542215926,
+          "part_recall": 0.49483333333333335
         }
       }
     },
     "localization_periphery_r05": {
       "results": {
         "d2pruner": {
-          "loc_acc": 0.91,
-          "box_iou": 0.8283552523182284,
-          "part_recall": 0.9078333333333333
+          "loc_acc": 0.572,
+          "box_iou": 0.5585304637370005,
+          "part_recall": 0.6961666666666667
         },
         "divprune": {
-          "loc_acc": 0.484,
-          "box_iou": 0.49017977781918254,
-          "part_recall": 1.0
+          "loc_acc": 0.258,
+          "box_iou": 0.31661971244673665,
+          "part_recall": 0.78
         },
         "fastv": {
-          "loc_acc": 0.664,
-          "box_iou": 0.6362036390989961,
-          "part_recall": 0.7243333333333333
-        },
-        "zz_bad_budget": {
-          "loc_acc": 0.0,
-          "box_iou": 0.0,
-          "part_recall": 0.0
-        },
-        "zz_crash": {
-          "loc_acc": 0.0,
-          "box_iou": 0.0,
-          "part_recall": 0.0
+          "loc_acc": 0.198,
+          "box_iou": 0.31960120345153853,
+          "part_recall": 0.468
         }
       }
     }

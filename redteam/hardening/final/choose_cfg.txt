@@ -1,0 +1,70 @@
+
+### C0_base {}
+ criteria: {'a_not_saturated': False, 'b_ablation': True, 'c_baselines': True, 'd_headroom': True}
+  b58 fastv         acc 0.785 iou 0.746 part 0.805  S 1.560
+  b58 divprune      acc 0.668 iou 0.585 part 0.988  S 1.455
+  b58 random        acc 0.302 iou 0.346 part 0.625  S 0.787
+  b58 uniform_grid  acc 0.607 iou 0.547 part 0.817  S 1.288
+  b58 di_only       acc 0.918 iou 0.864 part 0.903  S 1.802
+  b58 d2pruner      acc 0.985 iou 0.918 part 0.977  S 1.932
+  b58 d2_plus       acc 0.985 iou 0.916 part 0.975  S 1.930
+  b29 fastv         acc 0.530 iou 0.543 part 0.643  S 1.123
+  b29 divprune      acc 0.218 iou 0.288 part 0.707  S 0.716
+  b29 random        acc 0.068 iou 0.141 part 0.401  S 0.339
+  b29 uniform_grid  acc 0.172 iou 0.226 part 0.525  S 0.547
+  b29 di_only       acc 0.675 iou 0.640 part 0.730  S 1.360
+  b29 d2pruner      acc 0.845 iou 0.757 part 0.871  S 1.659
+  b29 d2_plus       acc 0.927 iou 0.802 part 0.935  S 1.795
+
+### C1_weaker_parts {'weak_part': (0.2, 0.65), 'same_cat_prob': 0.6}
+ criteria: {'a_not_saturated': False, 'b_ablation': True, 'c_baselines': True, 'd_headroom': True}
+  b58 fastv         acc 0.612 iou 0.613 part 0.692  S 1.264
+  b58 divprune      acc 0.655 iou 0.582 part 0.984  S 1.438
+  b58 random        acc 0.302 iou 0.346 part 0.625  S 0.787
+  b58 uniform_grid  acc 0.607 iou 0.547 part 0.817  S 1.288
+  b58 di_only       acc 0.812 iou 0.757 part 0.828  S 1.604
+  b58 d2pruner      acc 0.957 iou 0.861 part 0.941  S 1.858
+  b58 d2_plus       acc 0.950 iou 0.856 part 0.939  S 1.848
+  b29 fastv         acc 0.358 iou 0.420 part 0.536  S 0.836
+  b29 divprune      acc 0.210 iou 0.271 part 0.676  S 0.684
+  b29 random        acc 0.068 iou 0.141 part 0.401  S 0.339
+  b29 uniform_grid  acc 0.172 iou 0.226 part 0.525  S 0.547
+  b29 di_only       acc 0.450 iou 0.490 part 0.596  S 0.993
+  b29 d2pruner      acc 0.710 iou 0.641 part 0.772  S 1.417
+  b29 d2_plus       acc 0.827 iou 0.719 part 0.870  S 1.621
+
+### C2_noisier {'weak_part': (0.2, 0.65), 'same_cat_prob': 0.6, 'beta': 4.5, 'noise': 0.45}
+ criteria: {'a_not_saturated': False, 'b_ablation': True, 'c_baselines': True, 'd_headroom': True}
+  b58 fastv         acc 0.623 iou 0.616 part 0.706  S 1.284
+  b58 divprune      acc 0.655 iou 0.582 part 0.984  S 1.438
+  b58 random        acc 0.302 iou 0.346 part 0.625  S 0.787
+  b58 uniform_grid  acc 0.607 iou 0.547 part 0.817  S 1.288
+  b58 di_only       acc 0.833 iou 0.765 part 0.845  S 1.638
+  b58 d2pruner      acc 0.952 iou 0.857 part 0.939  S 1.850
+  b58 d2_plus       acc 0.950 iou 0.849 part 0.937  S 1.843
+  b29 fastv         acc 0.375 iou 0.423 part 0.544  S 0.858
+  b29 divprune      acc 0.210 iou 0.271 part 0.676  S 0.684
+  b29 random        acc 0.068 iou 0.141 part 0.401  S 0.339
+  b29 uniform_grid  acc 0.172 iou 0.226 part 0.525  S 0.547
+  b29 di_only       acc 0.498 iou 0.514 part 0.628  S 1.069
+  b29 d2pruner      acc 0.715 iou 0.645 part 0.780  S 1.428
+  b29 d2_plus       acc 0.815 iou 0.708 part 0.865  S 1.602
+
+### C3_bigger {'weak_part': (0.2, 0.65), 'same_cat_prob': 0.6, 'part_size': (3, 7)}
+ criteria: {'a_not_saturated': True, 'b_ablation': True, 'c_baselines': True, 'd_headroom': True}
+  b58 fastv         acc 0.520 iou 0.545 part 0.653  S 1.119
+  b58 divprune      acc 0.710 iou 0.614 part 0.995  S 1.514
+  b58 random        acc 0.528 iou 0.495 part 0.793  S 1.173
+  b58 uniform_grid  acc 0.827 iou 0.682 part 0.915  S 1.625
+  b58 di_only       acc 0.678 iou 0.652 part 0.743  S 1.376
+  b58 d2pruner      acc 0.917 iou 0.832 part 0.923  S 1.794
+  b58 d2_plus       acc 0.915 iou 0.830 part 0.918  S 1.789
+  b29 fastv         acc 0.237 iou 0.344 part 0.477  S 0.647
+  b29 divprune      acc 0.220 iou 0.304 part 0.758  S 0.751
+  b29 random        acc 0.120 iou 0.209 part 0.528  S 0.488
+  b29 uniform_grid  acc 0.340 iou 0.380 part 0.745  S 0.902
+  b29 di_only       acc 0.317 iou 0.405 part 0.530  S 0.784
+  b29 d2pruner      acc 0.563 iou 0.561 part 0.697  S 1.192
+  b29 d2_plus       acc 0.750 iou 0.676 part 0.812  S 1.494
+
+chosen: C3_bigger {'weak_part': (0.2, 0.65), 'same_cat_prob': 0.6, 'part_size': (3, 7)}

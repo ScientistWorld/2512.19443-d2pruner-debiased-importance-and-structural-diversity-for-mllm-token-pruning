@@ -20,8 +20,10 @@ BIAS_MODES = ("bottom", "periphery")
 
 # Scene / attention difficulty settings.
 CFG = {
-    "n_regions": (4, 10),          # background regions per scene
-    "n_objects": (3, 6),           # objects per scene (first one is the target)
+    "n_regions": (5, 12),          # background regions per scene
+    "n_materials": (6, 12),        # appearance palette shared by background and objects
+    "cat_weight": 0.6,             # weight of the object-category direction in part appearance
+    "n_objects": (5, 10),          # objects per scene (first one is the target)
     "target_parts": (2, 5),        # parts of the referred object
     "part_size": (2, 6),           # part side length (tokens)
     "weak_part": (0.25, 0.8),      # relevance of the non-dominant target parts
@@ -36,6 +38,8 @@ CFG = {
     "noise": 0.35,                 # logit noise
     "inst_bias": 0.3,              # per-instance deviation from the model-level bias
 }
+
+CFG.update({'weak_part': (0.2, 0.65), 'same_cat_prob': 0.6, 'part_size': (3, 7)})  # chosen by redteam/hardening/choose_cfg.py
 
 # --------------------------------------------------------------------------
 # model-level positional bias (the thing a calibration set is meant to expose)
@@ -152,10 +156,15 @@ def _scene(rng: np.random.Generator, mode: str, referring: bool):
         [((yy - seeds[r, 0]) * scale[r, 0]) ** 2 + ((xx - seeds[r, 1]) * scale[r, 1]) ** 2 + offset[r]
          for r in range(n_reg)], axis=0)
     region = dist.argmin(axis=0)
-    scene_vec = rng.normal(size=d)
-    protos = np.stack([_unit(0.8 * _unit(scene_vec) + _unit(rng.normal(size=d))) for _ in range(n_reg)])
+    scene_vec = _unit(rng.normal(size=d))
+    # appearance palette ("materials") shared by background regions and object
+    # parts, so object parts are not outliers in feature space
+    n_mat = int(rng.integers(*CFG["n_materials"]))
+    palette = np.stack([_unit(0.5 * scene_vec + _unit(rng.normal(size=d))) for _ in range(n_mat)])
+    protos = np.stack([_unit(palette[int(rng.integers(0, n_mat))] + 0.3 * _unit(rng.normal(size=d)))
+                       for _ in range(n_reg)])
     feats = protos[region]
-    feats = feats + 0.06 * smooth_field(rng, h, w, d, coarse=6)
+    feats = feats + 0.06 * smooth_field(rng, h, w, d, coarse=6) + 0.03 * rng.normal(size=(h, w, d))
     relevance = 0.12 * (smooth_field(rng, h, w, 1, coarse=5)[..., 0] * 0.5 + 0.5).clip(0, 1)
 
     # ---- objects
@@ -188,7 +197,8 @@ def _scene(rng: np.random.Generator, mode: str, referring: bool):
         else:  # generic prompt: every object is moderately salient
             strengths = rng.uniform(*CFG["generic_obj"], size=len(parts))
         for part, s in zip(parts, strengths):
-            app = _unit(cat + 0.7 * _unit(rng.normal(size=d)))
+            material = palette[int(rng.integers(0, n_mat))]
+            app = _unit(material + CFG["cat_weight"] * cat + 0.3 * _unit(rng.normal(size=d)))
             pr, pc = np.nonzero(part)
             feats[pr, pc] = app + 0.05 * rng.normal(size=(len(pr), d))
             k = int(rng.integers(0, len(pr)))

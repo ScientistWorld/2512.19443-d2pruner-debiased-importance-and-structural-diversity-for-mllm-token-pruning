@@ -1,0 +1,95 @@
+{
+  "_meta": {
+    "slice": "train",
+    "instances_per_setting": 500,
+    "budgets": {
+      "localization_bottom_r10": 58,
+      "localization_periphery_r10": 58,
+      "localization_bottom_r05": 29,
+      "localization_periphery_r05": 29
+    },
+    "status": {
+      "d2pruner": "ok",
+      "divprune": "ok",
+      "fastv": "ok"
+    }
+  },
+  "experiments": {
+    "localization_bottom_r10": {
+      "results": {
+        "d2pruner": {
+          "loc_acc": 0.916,
+          "box_iou": 0.8187756013162607,
+          "part_recall": 0.9073333333333332
+        },
+        "divprune": {
+          "loc_acc": 0.73,
+          "box_iou": 0.6017976498339441,
+          "part_recall": 0.9963333333333333
+        },
+        "fastv": {
+          "loc_acc": 0.544,
+          "box_iou": 0.5617123015446553,
+          "part_recall": 0.6581666666666668
+        }
+      }
+    },
+    "localization_periphery_r10": {
+      "results": {
+        "d2pruner": {
+          "loc_acc": 0.926,
+          "box_iou": 0.8200034507868275,
+          "part_recall": 0.9156666666666667
+        },
+        "divprune": {
+          "loc_acc": 0.724,
+          "box_iou": 0.6139312323162649,
+          "part_recall": 0.9933333333333334
+        },
+        "fastv": {
+          "loc_acc": 0.488,
+          "box_iou": 0.5122060269350259,
+          "part_recall": 0.6358333333333333
+        }
+      }
+    },
+    "localization_bottom_r05": {
+      "results": {
+        "d2pruner": {
+          "loc_acc": 0.552,
+          "box_iou": 0.5505976650481482,
+          "part_recall": 0.6786666666666665
+        },
+        "divprune": {
+          "loc_acc": 0.178,
+          "box_iou": 0.27978265038168976,
+          "part_recall": 0.7363333333333333
+        },
+        "fastv": {
+          "loc_acc": 0.24,
+          "box_iou": 0.34356643542215926,
+          "part_recall": 0.49483333333333335
+        }
+      }
+    },
+    "localization_periphery_r05": {
+      "results": {
+        "d2pruner": {
+          "loc_acc": 0.572,
+          "box_iou": 0.5585304637370005,
+          "part_recall": 0.6961666666666667
+        },
+        "divprune": {
+          "loc_acc": 0.258,
+          "box_iou": 0.31661971244673665,
+          "part_recall": 0.78
+        },
+        "fastv": {
+          "loc_acc": 0.198,
+          "box_iou": 0.31960120345153853,
+          "part_recall": 0.468
+        }
+      }
+    }
+  }
+}

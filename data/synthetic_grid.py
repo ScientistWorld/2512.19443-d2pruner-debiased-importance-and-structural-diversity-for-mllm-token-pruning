@@ -61,6 +61,8 @@ CFG = {
     "inst_bias": 0.3,              # per-instance deviation from the model-level bias
 }
 
+CFG.update({'weak_part': (0.2, 0.65), 'same_cat_prob': 0.6, 'part_size': (3, 7)})  # chosen by redteam/hardening/choose_cfg.py
+
 # Public train-side seeds.  The hidden test draws its own instances.
 TRAIN_SEEDS = {"bottom": 7_100_001, "periphery": 7_100_002}
 TRAIN_CALIBRATION_SEEDS = {"bottom": 7_200_001, "periphery": 7_200_002}

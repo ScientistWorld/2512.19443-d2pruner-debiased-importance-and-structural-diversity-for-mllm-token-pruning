@@ -1,0 +1,285 @@
+[hidden_test] running pruner d2_adaptive_pivot
+[hidden_test] running pruner d2_logmean
+[hidden_test] running pruner d2_no_debias
+[hidden_test] running pruner d2_plus
+[hidden_test] running pruner d2pruner
+[hidden_test] running pruner di_only
+[hidden_test] running pruner divprune
+[hidden_test] running pruner extremes_rule
+[hidden_test] running pruner fastv
+[hidden_test] running pruner nms_r1
+[hidden_test] running pruner uniform_grid
+[hidden_test] d2_adaptive_pivot: ok
+[hidden_test] d2_logmean: ok
+[hidden_test] d2_no_debias: ok
+[hidden_test] d2_plus: ok
+[hidden_test] d2pruner: ok
+[hidden_test] di_only: ok
+[hidden_test] divprune: ok
+[hidden_test] extremes_rule: ok
+[hidden_test] fastv: ok
+[hidden_test] nms_r1: ok
+[hidden_test] uniform_grid: ok
+{
+  "_meta": {
+    "slice": "test",
+    "instances_per_setting": 1500,
+    "budgets": {
+      "localization_bottom_r10": 58,
+      "localization_periphery_r10": 58,
+      "localization_bottom_r05": 29,
+      "localization_periphery_r05": 29
+    },
+    "status": {
+      "d2_adaptive_pivot": "ok",
+      "d2_logmean": "ok",
+      "d2_no_debias": "ok",
+      "d2_plus": "ok",
+      "d2pruner": "ok",
+      "di_only": "ok",
+      "divprune": "ok",
+      "extremes_rule": "ok",
+      "fastv": "ok",
+      "nms_r1": "ok",
+      "uniform_grid": "ok"
+    }
+  },
+  "experiments": {
+    "localization_bottom_r10": {
+      "results": {
+        "d2_adaptive_pivot": {
+          "loc_acc": 0.9106666666666666,
+          "box_iou": 0.8229861763922451,
+          "part_recall": 0.9122777777777776
+        },
+        "d2_logmean": {
+          "loc_acc": 0.9026666666666666,
+          "box_iou": 0.8183919897685945,
+          "part_recall": 0.9075555555555557
+        },
+        "d2_no_debias": {
+          "loc_acc": 0.7253333333333334,
+          "box_iou": 0.6940832719025484,
+          "part_recall": 0.8020555555555556
+        },
+        "d2_plus": {
+          "loc_acc": 0.9026666666666666,
+          "box_iou": 0.8183919897685945,
+          "part_recall": 0.9075555555555557
+        },
+        "d2pruner": {
+          "loc_acc": 0.9106666666666666,
+          "box_iou": 0.8229861763922451,
+          "part_recall": 0.9122777777777776
+        },
+        "di_only": {
+          "loc_acc": 0.658,
+          "box_iou": 0.6395936883726827,
+          "part_recall": 0.738
+        },
+        "divprune": {
+          "loc_acc": 0.7133333333333334,
+          "box_iou": 0.6113179781021127,
+          "part_recall": 0.9969444444444443
+        },
+        "extremes_rule": {
+          "loc_acc": 0.9106666666666666,
+          "box_iou": 0.8489577144142656,
+          "part_recall": 0.8933333333333333
+        },
+        "fastv": {
+          "loc_acc": 0.5493333333333333,
+          "box_iou": 0.5633756410288827,
+          "part_recall": 0.6667777777777778
+        },
+        "nms_r1": {
+          "loc_acc": 0.9913333333333333,
+          "box_iou": 0.8976650844286224,
+          "part_recall": 0.9873333333333333
+        },
+        "uniform_grid": {
+          "loc_acc": 0.8433333333333334,
+          "box_iou": 0.6933980341857302,
+          "part_recall": 0.9371111111111111
+        }
+      }
+    },
+    "localization_periphery_r10": {
+      "results": {
+        "d2_adaptive_pivot": {
+          "loc_acc": 0.9046666666666666,
+          "box_iou": 0.8150446445195416,
+          "part_recall": 0.9078888888888889
+        },
+        "d2_logmean": {
+          "loc_acc": 0.8986666666666666,
+          "box_iou": 0.8103387738870811,
+          "part_recall": 0.9013333333333333
+        },
+        "d2_no_debias": {
+          "loc_acc": 0.7253333333333334,
+          "box_iou": 0.6812633385404345,
+          "part_recall": 0.7878888888888889
+        },
+        "d2_plus": {
+          "loc_acc": 0.8986666666666666,
+          "box_iou": 0.8103387738870811,
+          "part_recall": 0.9013333333333333
+        },
+        "d2pruner": {
+          "loc_acc": 0.9046666666666666,
+          "box_iou": 0.8150446445195416,
+          "part_recall": 0.9078888888888889
+        },
+        "di_only": {
+          "loc_acc": 0.6813333333333333,
+          "box_iou": 0.652709629413162,
+          "part_recall": 0.7373888888888889
+        },
+        "divprune": {
+          "loc_acc": 0.714,
+          "box_iou": 0.612458089238665,
+          "part_recall": 0.9957777777777777
+        },
+        "extremes_rule": {
+          "loc_acc": 0.8993333333333333,
+          "box_iou": 0.8376838702993068,
+          "part_recall": 0.8868888888888888
+        },
+        "fastv": {
+          "loc_acc": 0.4613333333333333,
+          "box_iou": 0.5101998258314023,
+          "part_recall": 0.6142222222222222
+        },
+        "nms_r1": {
+          "loc_acc": 0.9893333333333333,
+          "box_iou": 0.8839103079606048,
+          "part_recall": 0.9803333333333333
+        },
+        "uniform_grid": {
+          "loc_acc": 0.8253333333333334,
+          "box_iou": 0.6867480096379331,
+          "part_recall": 0.9187777777777777
+        }
+      }
+    },
+    "localization_bottom_r05": {
+      "results": {
+        "d2_adaptive_pivot": {
+          "loc_acc": 0.75,
+          "box_iou": 0.6758739384463434,
+          "part_recall": 0.8163333333333334
+        },
+        "d2_logmean": {
+          "loc_acc": 0.5273333333333333,
+          "box_iou": 0.5440541144269052,
+          "part_recall": 0.6814444444444445
+        },
+        "d2_no_debias": {
+          "loc_acc": 0.44133333333333336,
+          "box_iou": 0.47850008200941585,
+          "part_recall": 0.63
+        },
+        "d2_plus": {
+          "loc_acc": 0.7333333333333333,
+          "box_iou": 0.6734971694988559,
+          "part_recall": 0.8091111111111111
+        },
+        "d2pruner": {
+          "loc_acc": 0.5353333333333333,
+          "box_iou": 0.5442913273938735,
+          "part_recall": 0.6835
+        },
+        "di_only": {
+          "loc_acc": 0.2813333333333333,
+          "box_iou": 0.39357352497885284,
+          "part_recall": 0.5205
+        },
+        "divprune": {
+          "loc_acc": 0.19533333333333333,
+          "box_iou": 0.28942565857753055,
+          "part_recall": 0.7474444444444444
+        },
+        "extremes_rule": {
+          "loc_acc": 0.4633333333333333,
+          "box_iou": 0.5133445864798344,
+          "part_recall": 0.6312777777777777
+        },
+        "fastv": {
+          "loc_acc": 0.234,
+          "box_iou": 0.3486376740448418,
+          "part_recall": 0.4967777777777778
+        },
+        "nms_r1": {
+          "loc_acc": 0.8046666666666666,
+          "box_iou": 0.7125009126181873,
+          "part_recall": 0.8512222222222222
+        },
+        "uniform_grid": {
+          "loc_acc": 0.32666666666666666,
+          "box_iou": 0.3750108667547667,
+          "part_recall": 0.746611111111111
+        }
+      }
+    },
+    "localization_periphery_r05": {
+      "results": {
+        "d2_adaptive_pivot": {
+          "loc_acc": 0.7406666666666667,
+          "box_iou": 0.6685392458779129,
+          "part_recall": 0.8070555555555556
+        },
+        "d2_logmean": {
+          "loc_acc": 0.546,
+          "box_iou": 0.5486934822690603,
+          "part_recall": 0.6807777777777777
+        },
+        "d2_no_debias": {
+          "loc_acc": 0.376,
+          "box_iou": 0.4421520709322477,
+          "part_recall": 0.5813333333333334
+        },
+        "d2_plus": {
+          "loc_acc": 0.7293333333333333,
+          "box_iou": 0.6601452342530137,
+          "part_recall": 0.8036666666666666
+        },
+        "d2pruner": {
+          "loc_acc": 0.5593333333333333,
+          "box_iou": 0.5553809219277662,
+          "part_recall": 0.684
+        },
+        "di_only": {
+          "loc_acc": 0.31,
+          "box_iou": 0.4095976687729591,
+          "part_recall": 0.5308888888888889
+        },
+        "divprune": {
+          "loc_acc": 0.202,
+          "box_iou": 0.28662356978809883,
+          "part_recall": 0.7466666666666667
+        },
+        "extremes_rule": {
+          "loc_acc": 0.504,
+          "box_iou": 0.5341982529087742,
+          "part_recall": 0.6371666666666667
+        },
+        "fastv": {
+          "loc_acc": 0.196,
+          "box_iou": 0.3232084290301516,
+          "part_recall": 0.46061111111111114
+        },
+        "nms_r1": {
+          "loc_acc": 0.782,
+          "box_iou": 0.693652040761267,
+          "part_recall": 0.8350555555555556
+        },
+        "uniform_grid": {
+          "loc_acc": 0.3566666666666667,
+          "box_iou": 0.38082252338450134,
+          "part_recall": 0.7431111111111111
+        }
+      }
+    }
+  }
+}
