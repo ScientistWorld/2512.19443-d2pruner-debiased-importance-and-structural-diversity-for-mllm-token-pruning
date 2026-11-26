@@ -1,17 +1,87 @@
 # Evaluation
 
+## Pruner interface
+
+A method is a *pruner* registered as an executable script:
+
+```
+scripts/pruners/<name>.sh <input_dir> <output_dir>
+```
+
+Every evaluator runs every registered script as a separate process. Add a file there to have your method scored. Nothing in `eval/` imports method code.
+
+**Inputs.** `<input_dir>/settings.json` lists the settings (`bottom`, `periphery`). For each setting, `<input_dir>/<setting>.npz` holds:
+
+| key | shape | meaning |
+|---|---|---|
+| `features` | (N, 576, 64) float16 | per-token hidden-state features |
+| `attention` | (N, 576) float32 | attention from the final query token to each visual token (each row sums to 1) |
+| `calibration_attention` | (1000, 576) float32 | attention maps of the same model under a generic, non-referring prompt on unrelated scenes |
+| `budgets` | (B,) int | token counts to return for every instance (58 and 29) |
+| `height`, `width` | scalars | grid size (24 x 24); token index = row * width + col |
+
+**Outputs.** Write `<output_dir>/<setting>.jsonl` with one line per instance and budget:
+
+```
+{"sample_id": 17, "budget": 58, "selected_indices": [3, 41, ...]}
+```
+
+`selected_indices` must hold exactly `budget` distinct integers in [0, 576).
+
+## Validity rule (the token budget is a hard constraint)
+
+A pruner is scored as **failed** in a run if any of these happens:
+- it exits non-zero;
+- an output file or any (sample, budget) pair is missing;
+- a line is malformed;
+- a selection is not exactly `budget` distinct valid indices (fewer, more, duplicates or out of range);
+- it modifies its inputs.
+
+A failed pruner gets the worst value, 0.0, for every metric of every experiment. The scores file is deleted before each run and written only by the evaluator.
+
 ## Metrics
 
-`hit_rate` is the fraction of samples where the retained tokens preserve enough target evidence for localization. For datasets with component annotations, this requires retaining at least a majority of target components; otherwise it falls back to any overlap with the target region. `object_token_recall` measures target-region coverage: for component annotations, it is the average fraction of target components with at least one retained token; otherwise it falls back to the fraction of target-region tokens retained. `retain_ratio` is the fraction of all visual tokens kept, and `flops_ratio_est` is the squared retained-token ratio, a model-independent proxy for self-attention prefill FLOPs.
+All four metrics are computed by the evaluator from the raw selected indices. All are in [0, 1] and higher is better. Each is averaged over instances.
 
-Higher `hit_rate` and `object_token_recall` are better. Lower `retain_ratio` and `flops_ratio_est` are better when accuracy is maintained.
+- `loc_acc`: success iff the box spanned by the kept tokens lying on the referred object has IoU >= 0.5 with the object's box (0 if no kept token lies on it). This is the analogue of referring-expression Precision@1 at IoU 0.5.
+- `box_iou`: the IoU itself, a continuous version of `loc_acc`.
+- `part_recall`: the fraction of the referred object's parts that keep at least one token.
+- `evidence_recall`: the share of the referred object's query-relevant evidence mass (a latent per-token relevance, never shown to the pruner) held by the kept tokens. It is divided by the most that any selection of the same size could hold.
 
-## Baselines and Targets
+The first three measure whether the object's spatial extent survives. The fourth measures whether the information needed to recognise and answer about the object survives. Spreading tokens raises the first three at the expense of the fourth; concentrating them does the reverse.
 
-The benchmark includes simple reference pruners with the same output format as any submitted method. The reference target is the paper's 10% retained-token localization result on InternVL-2.5-8B across RefCOCO, RefCOCO+, and RefCOCOg.
+## Experiments and weights
 
-This reproduction uses a controlled synthetic token-grid localization benchmark because the complete paper evaluation requires several 7B-8B MLLMs and many external benchmark suites. The replacement keeps the same measurement question: whether aggressive token pruning preserves all parts of a small referred region under a strong positional attention bias.
+| experiment | bias | kept tokens | weight |
+|---|---|---|---|
+| `localization_bottom_r10` | bottom | 58 / 576 (10%) | 0.3 |
+| `localization_periphery_r10` | periphery | 58 / 576 (10%) | 0.3 |
+| `localization_bottom_r05` | bottom | 29 / 576 (5%) | 0.2 |
+| `localization_periphery_r05` | periphery | 29 / 576 (5%) | 0.2 |
 
-## Evaluation Protocol
+Metric coefficients: `loc_acc` 1.0, `evidence_recall` 1.0, `box_iou` 0.5, `part_recall` 0.5.
 
-Run `bash scripts/reproduce.sh` to generate the bottom-bias and periphery-bias benchmark data, produce baseline and method predictions, and write `scoring/scores.json`. Run `bash scripts/evaluate.sh` to rescore existing prediction files under `checkpoints/bottom/*_predictions.jsonl` using the bottom-bias split by default, or set `DATASET_PATH`, `CHECKPOINT_DIR`, and `EXPERIMENT_NAME` to evaluate a specific split.
+The rank adds, over experiments, weight times the sum over metrics of |coefficient| times the improvement over the reference method's hidden-test score.
+
+## Protocol
+
+- `bash scripts/evaluate.sh` scores every registered pruner on the public development instances and writes `scoring/scores.json`.
+- `bash scripts/evaluate_train.sh` does the same and writes `scoring/scores_train.json`.
+- `bash scripts/evaluate_test.sh` (no arguments) draws the hidden test instances inside `eval/test` (1,500 per setting, plus its own calibration maps). It runs every registered pruner on them, and only after all pruners have returned does it build the labels and score. It writes `scoring/scores_test.json`.
+- `bash scripts/reproduce.sh` runs all three.
+
+Train and test instances come from the same generating process with different seeds.
+
+For development, `bash scripts/download.sh` writes a public task directory with labels to `data/downloads/dev`. You can also call `data/synthetic_grid.py` directly.
+
+## Baselines
+
+Two registered baselines use the same interface:
+- `fastv`: keeps the tokens with the highest raw attention;
+- `divprune`: greedy max-min feature diversity, ignoring the query.
+
+`scripts/baseline.sh` can also run a random selection and a content-agnostic uniform lattice.
+
+## Relation to the paper's evaluation
+
+The paper measures RefCOCO/RefCOCO+/RefCOCOg accuracy of real MLLMs (LLaVA-1.5-7B, InternVL-2.5-8B) after pruning. This benchmark is a scaled, synthetic substitute that keeps the measurement question. Its numbers are not on the paper's scale. The paper's numbers are kept under `_paper_results` in `scoring/reference.json`.

@@ -1,3 +1,5 @@
+> Superseded by `HARDENING.md` (iteration 11): the benchmark, evaluators and metrics described below were replaced.
+
 # Verification Report
 
 ## Initial Assessment

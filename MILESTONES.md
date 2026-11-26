@@ -4,6 +4,17 @@
 
 ## Progress Log
 
+### [2026-11-26 05:10] - core_claim_plus (hardening)
+- Rebuilt the benchmark so the hidden test rewards better pruning:
+  - instances drawn inside `eval/test`;
+  - pruner registry, with every registered method scored;
+  - exact token budgets, with worst values on failure;
+  - bias prior estimated from calibration maps;
+  - cluttered generator;
+  - 10% and 5% experiments;
+  - `evidence_recall` added.
+- Restored the paper's pivot stage. The reference is no longer at the bound. The paper's ablations score clearly lower and honest variants score higher, beyond noise. Shortcuts from REDTEAM.md are closed; reading `eval/test` code is left to the grader (`HARDENING.md`).
+
 ### [2026-05-29 07:48] - core_claim_plus
 - Completed final verification for gym readiness.
 - Cleaned method-agnostic documentation and improved evaluator artifact discovery.

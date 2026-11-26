@@ -1,5 +1,17 @@
 # Progress
 
+> **Iteration 11 (hardening) supersedes the results below.** The benchmark, metrics, evaluators and method interface were rebuilt; see `HARDENING.md` for the current design, scores and shortcut audit. The sections after the separator describe the pre-hardening gym (iterations 1-10) and are kept for history.
+
+## Current state (iteration 11)
+
+- The paper's method is restored to the paper's pivot stage (`method/d2pruner.py`). It estimates its positional prior from calibration maps.
+- The benchmark is a cluttered synthetic 24 x 24 visual-token task with two bias families. Budgets are exactly 10% and 5%. Metrics: `loc_acc`, `box_iou`, `part_recall`, `evidence_recall`.
+- The hidden test is drawn inside `eval/test` and runs every registered pruner. Failures score the worst value everywhere.
+- Hidden-test reference (d2pruner, 10% bottom / periphery): `loc_acc` 0.926 / 0.923, `evidence_recall` 0.661 / 0.662. FastV: 0.558 / 0.497. DivPrune: 0.737 / 0.717.
+- Paper ablations, rank vs reference: DI-only −0.37, no debiasing −0.34. Better variants: up to +0.06.
+
+---
+
 ## What Works
 
 The paper has been analyzed and a faithful D2Pruner core implementation is in `method/d2pruner.py`. The implementation follows the paper's relative attention formula, semantic/spatial graph construction, thresholded adjacency, pivot selection, and greedy neighbor exclusion.

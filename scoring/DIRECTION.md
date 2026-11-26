@@ -2,16 +2,22 @@
 
 ## Research Problem
 
-This benchmark is about training-free visual token selection for multimodal inference. The question is how to remove most visual tokens while preserving the small regions needed for localization.
+Training-free visual-token selection for multimodal inference. With a fixed, small token budget, which tokens should be kept so that a model can still recognise and localise the object a query refers to?
 
 ## Research Focus
 
-A scientist should improve how visual tokens are ranked, calibrated, grouped, or selected under a fixed token budget when the available token scores contain position-dependent artifacts and redundant background evidence.
+Work on how visual tokens are scored, calibrated and selected, when the available query attention carries position-dependent artifacts and scenes contain redundant, cluttered and distracting evidence. The kept set has to balance two needs:
+- the object's most informative tokens;
+- enough spatial spread to recover the object's full extent and all of its parts.
 
 ## Approach Scope
 
-Work should remain within visual token pruning or token compression for multimodal inference. Changes may alter importance scoring, bias calibration, neighborhood/grouping rules, coverage objectives, or optimization-based subset selection.
+In scope: importance scoring, estimating or correcting the positional bias from the calibration maps, neighbourhood or graph construction, coverage objectives, budget allocation between dense and spread-out selection, and optimisation-based subset selection.
 
 ## Out of Bounds
 
-Do not replace token pruning with a separate detector trained on the target labels. Do not solve the benchmark by changing the data generator, leaking target masks into predictions, or retaining more tokens than the fixed budget. Do not switch the task to full-model fine-tuning or a different localization paradigm that bypasses token selection.
+- Using hidden-test code, seeds or labels.
+- Training a detector or token scorer on the target labels of the synthetic generator. That would learn the generating process rather than a pruning method.
+- Returning a different number of tokens than the budget.
+- Changing the data generator or the evaluators.
+- Switching to fine-tuning or to a different paradigm that bypasses token selection.

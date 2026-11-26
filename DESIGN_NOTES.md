@@ -1,26 +1,23 @@
-# Train/Test Evaluation Design Notes
+# Train/Test Evaluation Design Notes (after hardening, iteration 11)
 
-## Current Design
+## Interface
+- A method is a registered script `scripts/pruners/<name>.sh <input_dir> <output_dir>`. Every evaluator runs every registered script as a separate process. `eval/` never imports `method/`.
+- Inputs per setting: token features, query attention, generic-prompt calibration maps, budgets, grid size. Output: exact-size index lists per (instance, budget).
 
-- `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` score the same prediction-file contract as `scripts/evaluate.sh`, but on complementary deterministic slices.
-- The split is stratified by target-region position and size, then ordered by a stable SHA-256 key using `EVAL_SPLIT_SEED`.
-- The test evaluator optionally reads `scoring/scores_train.json` and requires the same method set, preventing a method from hiding failed outputs on the held-out slice.
-- Both slice evaluators read only prediction artifacts and dataset annotations. They do not import from `method/` or regenerate D2Pruner outputs.
+## Train side (`scripts/evaluate_train.sh`, `eval/train/train_eval.py`)
+- Public instances from `data/synthetic_grid.py` with its public train seeds: 500 per setting, plus 1,000 calibration maps per setting.
+- `scripts/evaluate.sh` runs the same protocol and writes `scoring/scores.json`.
 
-## Metrics
+## Hidden test (`scripts/evaluate_test.sh`, `eval/test/hidden_test.py`)
+- `eval/test/generator.py` is a frozen copy of the generating process, with its own seeds: 1,500 instances and 1,000 calibration maps per setting, drawn in memory.
+- Only the pruner inputs are written to `tmp/hidden_test/inputs`. The labels (object parts, box, latent evidence) are rebuilt after every pruner has returned.
+- The input digest is checked after each pruner, and tampering fails that pruner.
+- `scoring/scores_test.json` is deleted first and written once, at the end, by the evaluator.
+- Validity: exactly `budget` distinct valid indices for every (instance, budget), exit code 0, all pairs present. Anything else gives 0.0 on every metric of every experiment.
+- `eval/train` and `eval/test` share no code.
 
-The current public and split evaluators report:
+## Metrics (all from the raw indices)
+`loc_acc`, `box_iou`, `part_recall`, `evidence_recall`; see `briefing/evaluation.md`. Experiments: {bottom, periphery} x {10%, 5%}, with weights 0.3/0.3/0.2/0.2.
 
-- `hit_rate`: majority component coverage for the referred target.
-- `object_token_recall`: mean fraction of annotated target components preserved.
-- `retain_ratio`: selected visual-token budget as a fraction of all visual tokens.
-- `flops_ratio_est`: quadratic, machine-independent attention-compute proxy.
-
-These match `scoring/reference.json`, `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json`.
-
-## Runner Assessment
-
-- Previous CPU jobs completed the reproduction and wrote bottom-bias and periphery-bias scores.
-- `python validate.py --compare` passes, including train/test method-key parity, value differentiation, and primary-metric discrimination.
-- The proposed method reaches perfect component coverage on the synthetic benchmark, while raw-attention and feature-diversity baselines remain well below 95%, so the benchmark is not solved by trivial pruning.
-- Higher milestones would require replacing the synthetic benchmark with real MLLM inference on RefCOCO-family or general-understanding benchmarks while preserving the same method/evaluation separation.
+## Determinism
+All registered pruners are deterministic, and hidden-test reruns are byte-identical.

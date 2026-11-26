@@ -31,15 +31,24 @@
       "results": {
         "d2pruner": {
           "type": "proposed",
-          "loc_acc": 0.0
+          "loc_acc": 0.926,
+          "box_iou": 0.8273,
+          "part_recall": 0.9208,
+          "evidence_recall": 0.6612
         },
         "fastv": {
           "type": "baseline",
-          "loc_acc": 0.0
+          "loc_acc": 0.558,
+          "box_iou": 0.5741,
+          "part_recall": 0.6832,
+          "evidence_recall": 0.6495
         },
         "divprune": {
           "type": "baseline",
-          "loc_acc": 0.0
+          "loc_acc": 0.7373,
+          "box_iou": 0.6189,
+          "part_recall": 0.9958,
+          "evidence_recall": 0.1106
         }
       },
       "_paper_results": {
@@ -87,15 +96,24 @@
       "results": {
         "d2pruner": {
           "type": "proposed",
-          "loc_acc": 0.0
+          "loc_acc": 0.9233,
+          "box_iou": 0.8255,
+          "part_recall": 0.9147,
+          "evidence_recall": 0.6618
         },
         "fastv": {
           "type": "baseline",
-          "loc_acc": 0.0
+          "loc_acc": 0.4967,
+          "box_iou": 0.5251,
+          "part_recall": 0.6248,
+          "evidence_recall": 0.5891
         },
         "divprune": {
           "type": "baseline",
-          "loc_acc": 0.0
+          "loc_acc": 0.7167,
+          "box_iou": 0.6112,
+          "part_recall": 0.9975,
+          "evidence_recall": 0.1127
         }
       },
       "_paper_results": {
@@ -143,15 +161,24 @@
       "results": {
         "d2pruner": {
           "type": "proposed",
-          "loc_acc": 0.0
+          "loc_acc": 0.5307,
+          "box_iou": 0.5463,
+          "part_recall": 0.6876,
+          "evidence_recall": 0.6359
         },
         "fastv": {
           "type": "baseline",
-          "loc_acc": 0.0
+          "loc_acc": 0.2707,
+          "box_iou": 0.3624,
+          "part_recall": 0.5102,
+          "evidence_recall": 0.6306
         },
         "divprune": {
           "type": "baseline",
-          "loc_acc": 0.0
+          "loc_acc": 0.2047,
+          "box_iou": 0.288,
+          "part_recall": 0.7537,
+          "evidence_recall": 0.0622
         }
       }
     },
@@ -185,15 +212,24 @@
       "results": {
         "d2pruner": {
           "type": "proposed",
-          "loc_acc": 0.0
+          "loc_acc": 0.58,
+          "box_iou": 0.5642,
+          "part_recall": 0.6903,
+          "evidence_recall": 0.6224
         },
         "fastv": {
           "type": "baseline",
-          "loc_acc": 0.0
+          "loc_acc": 0.186,
+          "box_iou": 0.3151,
+          "part_recall": 0.4621,
+          "evidence_recall": 0.5606
         },
         "divprune": {
           "type": "baseline",
-          "loc_acc": 0.0
+          "loc_acc": 0.1907,
+          "box_iou": 0.2857,
+          "part_recall": 0.75,
+          "evidence_recall": 0.0634
         }
       }
     }
