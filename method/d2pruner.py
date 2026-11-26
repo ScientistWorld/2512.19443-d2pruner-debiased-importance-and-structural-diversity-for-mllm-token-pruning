@@ -37,9 +37,20 @@ class D2PrunerConfig:
     eps: float = 1e-7
 
 
-def estimate_bias_prior(calibration_attention: np.ndarray) -> np.ndarray:
-    """A_bias: mean attention map over the generic-prompt calibration set."""
-    return np.asarray(calibration_attention, dtype=np.float64).mean(axis=0)
+def estimate_bias_prior(calibration_attention: np.ndarray, kind: str = "mean") -> np.ndarray:
+    """A_bias: mean attention map over the generic-prompt calibration set (paper).
+
+    ``kind`` = "median" / "logmean" are robust alternatives (not in the paper).
+    """
+    cal = np.asarray(calibration_attention, dtype=np.float64)
+    if kind == "mean":
+        return cal.mean(axis=0)
+    if kind == "median":
+        return np.median(cal, axis=0)
+    if kind == "logmean":
+        prior = np.exp(np.log(np.maximum(cal, 1e-30)).mean(axis=0))
+        return prior / prior.sum()
+    raise ValueError(f"unknown prior estimator {kind!r}")
 
 
 def relative_attention(original_attention: np.ndarray, bias_prior: np.ndarray, eps: float = 1e-7) -> np.ndarray:

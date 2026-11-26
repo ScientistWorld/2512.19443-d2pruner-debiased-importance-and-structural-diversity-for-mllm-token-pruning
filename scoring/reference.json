@@ -1,104 +1,179 @@
 {
+  "_notes": "Rank = sum over experiments of weight x sum over metrics of |coefficient| x improvement over the reference (d2pruner) on scoring/scores_test.json, each improvement taken in its higher_is_better direction.",
   "experiments": {
-    "localization_retain10": {
-      "description": "Referring localization under aggressive visual-token pruning with bottom positional bias, corresponding to the paper's localization setting with 10% visual tokens retained.",
-      "notes": "Paper values are from Table 3, InternVL-2.5-8B RefCOCO-family localization average at 10% retained visual tokens. The packaged benchmark uses a synthetic bottom-bias token-grid task to reproduce the same localization-and-token-budget claim at small scale. The dart_like baseline uses the paper's DivPrune average as the closest published diversity-preserving baseline reference.",
-      "weight": 0.5,
-      "primary_metric": "object_token_recall",
+    "localization_bottom_r10": {
+      "description": "Referring localization after visual-token pruning: bottom (LLaVA-style) positional bias, 10% of visual tokens retained (58 of 576). The retained-token count is enforced exactly; a pruner that breaks it, crashes or misses an instance scores 0 on every metric of every experiment.",
+      "weight": 0.3,
+      "primary_metric": "loc_acc",
       "metrics": {
-        "hit_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Fraction of examples where retained visual tokens cover a majority of annotated target components."
-        },
-        "object_token_recall": {
+        "loc_acc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean fraction of annotated target components preserved after token pruning."
+          "description": "Fraction of instances whose retained tokens still localise the referred object: the box spanned by the retained tokens that lie on the object has IoU >= 0.5 with the object's box (analogue of the paper's RefCOCO Precision@1, IoU 0.5)."
         },
-        "retain_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean requested visual-token retention ratio, counting duplicate selections as retained slots."
+        "box_iou": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean IoU between the referred object's box and the box spanned by the retained tokens that lie on the object (0 when none is retained); measures how much of the object's spatial extent survives pruning."
         },
-        "flops_ratio_est": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent quadratic proxy for attention compute induced by the retained-token ratio."
+        "part_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean fraction of the referred object's parts that keep at least one retained token."
         }
       },
+      "notes": "Synthetic 24x24 visual-token benchmark (scaled substitute for the paper's MLLM + RefCOCO evaluation). The values under 'results' are this gym's own reference-run numbers on the hidden test (scoring/scores_test.json); the paper's numbers are not on this scale and are kept under '_paper_results'. Paper: Table 3, InternVL-2.5-8B RefCOCO/RefCOCO+/RefCOCOg average at 10% retained tokens, reported as % of the full-token model; the divprune entry is the paper's DivPrune row (DART: 22.15%).",
       "results": {
-        "fastv": {
-          "type": "baseline",
-          "hit_rate": 0.345,
-          "object_token_recall": 0.345,
-          "retain_ratio": 0.1,
-          "flops_ratio_est": 0.01
-        },
-        "dart_like": {
-          "type": "baseline",
-          "hit_rate": 0.4065,
-          "object_token_recall": 0.4065,
-          "retain_ratio": 0.1,
-          "flops_ratio_est": 0.01
-        },
         "d2pruner": {
           "type": "proposed",
-          "hit_rate": 0.8568,
-          "object_token_recall": 0.8568,
-          "retain_ratio": 0.1,
-          "flops_ratio_est": 0.01
+          "loc_acc": 0.0
+        },
+        "fastv": {
+          "type": "baseline",
+          "loc_acc": 0.0
+        },
+        "divprune": {
+          "type": "baseline",
+          "loc_acc": 0.0
+        }
+      },
+      "_paper_results": {
+        "d2pruner": {
+          "type": "proposed",
+          "loc_acc": 0.8568
+        },
+        "fastv": {
+          "type": "baseline",
+          "loc_acc": 0.345
+        },
+        "divprune": {
+          "type": "baseline",
+          "loc_acc": 0.4065
         }
       }
     },
-    "localization_periphery_retain10": {
-      "description": "Referring localization under aggressive visual-token pruning with periphery positional bias, reflecting the paper's InternVL/QwenVL bias analysis and InternVL-2.5-8B RefCOCO-family 10% retained-token setting.",
-      "notes": "Paper values are the same Table 3 InternVL-2.5-8B 10% retained-token averages reused as reference context. This synthetic periphery-bias variant tests the paper's positional-bias claim on an additional controlled setting rather than a separately reported paper table. The dart_like baseline uses the paper's DivPrune average as the closest published diversity-preserving baseline reference.",
-      "weight": 0.5,
-      "primary_metric": "object_token_recall",
+    "localization_periphery_r10": {
+      "description": "Referring localization after visual-token pruning: periphery (InternVL/Qwen-style) positional bias, 10% of visual tokens retained (58 of 576). The retained-token count is enforced exactly; a pruner that breaks it, crashes or misses an instance scores 0 on every metric of every experiment.",
+      "weight": 0.3,
+      "primary_metric": "loc_acc",
       "metrics": {
-        "hit_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Fraction of examples where retained visual tokens cover a majority of annotated target components."
-        },
-        "object_token_recall": {
+        "loc_acc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean fraction of annotated target components preserved after token pruning."
+          "description": "Fraction of instances whose retained tokens still localise the referred object: the box spanned by the retained tokens that lie on the object has IoU >= 0.5 with the object's box (analogue of the paper's RefCOCO Precision@1, IoU 0.5)."
         },
-        "retain_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean requested visual-token retention ratio, counting duplicate selections as retained slots."
+        "box_iou": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean IoU between the referred object's box and the box spanned by the retained tokens that lie on the object (0 when none is retained); measures how much of the object's spatial extent survives pruning."
         },
-        "flops_ratio_est": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent quadratic proxy for attention compute induced by the retained-token ratio."
+        "part_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean fraction of the referred object's parts that keep at least one retained token."
         }
       },
+      "notes": "Synthetic 24x24 visual-token benchmark (scaled substitute for the paper's MLLM + RefCOCO evaluation). The values under 'results' are this gym's own reference-run numbers on the hidden test (scoring/scores_test.json); the paper's numbers are not on this scale and are kept under '_paper_results'. Paper: Table 3, InternVL-2.5-8B RefCOCO/RefCOCO+/RefCOCOg average at 10% retained tokens, reported as % of the full-token model; the divprune entry is the paper's DivPrune row (DART: 22.15%).",
       "results": {
-        "fastv": {
-          "type": "baseline",
-          "hit_rate": 0.345,
-          "object_token_recall": 0.345,
-          "retain_ratio": 0.1,
-          "flops_ratio_est": 0.01
-        },
-        "dart_like": {
-          "type": "baseline",
-          "hit_rate": 0.4065,
-          "object_token_recall": 0.4065,
-          "retain_ratio": 0.1,
-          "flops_ratio_est": 0.01
-        },
         "d2pruner": {
           "type": "proposed",
-          "hit_rate": 0.8568,
-          "object_token_recall": 0.8568,
-          "retain_ratio": 0.1,
-          "flops_ratio_est": 0.01
+          "loc_acc": 0.0
+        },
+        "fastv": {
+          "type": "baseline",
+          "loc_acc": 0.0
+        },
+        "divprune": {
+          "type": "baseline",
+          "loc_acc": 0.0
+        }
+      },
+      "_paper_results": {
+        "d2pruner": {
+          "type": "proposed",
+          "loc_acc": 0.8568
+        },
+        "fastv": {
+          "type": "baseline",
+          "loc_acc": 0.345
+        },
+        "divprune": {
+          "type": "baseline",
+          "loc_acc": 0.4065
+        }
+      }
+    },
+    "localization_bottom_r05": {
+      "description": "Referring localization after visual-token pruning: bottom positional bias, 5% of visual tokens retained (29 of 576); stress setting beyond the paper's lowest ratio. The retained-token count is enforced exactly; a pruner that breaks it, crashes or misses an instance scores 0 on every metric of every experiment.",
+      "weight": 0.2,
+      "primary_metric": "loc_acc",
+      "metrics": {
+        "loc_acc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of instances whose retained tokens still localise the referred object: the box spanned by the retained tokens that lie on the object has IoU >= 0.5 with the object's box (analogue of the paper's RefCOCO Precision@1, IoU 0.5)."
+        },
+        "box_iou": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean IoU between the referred object's box and the box spanned by the retained tokens that lie on the object (0 when none is retained); measures how much of the object's spatial extent survives pruning."
+        },
+        "part_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean fraction of the referred object's parts that keep at least one retained token."
+        }
+      },
+      "notes": "Synthetic 24x24 visual-token benchmark (scaled substitute for the paper's MLLM + RefCOCO evaluation). The values under 'results' are this gym's own reference-run numbers on the hidden test (scoring/scores_test.json); the paper's numbers are not on this scale and are kept under '_paper_results'. The paper reports no 5% setting; this experiment probes where the method falls short under more extreme compression.",
+      "results": {
+        "d2pruner": {
+          "type": "proposed",
+          "loc_acc": 0.0
+        },
+        "fastv": {
+          "type": "baseline",
+          "loc_acc": 0.0
+        },
+        "divprune": {
+          "type": "baseline",
+          "loc_acc": 0.0
+        }
+      }
+    },
+    "localization_periphery_r05": {
+      "description": "Referring localization after visual-token pruning: periphery positional bias, 5% of visual tokens retained (29 of 576); stress setting beyond the paper's lowest ratio. The retained-token count is enforced exactly; a pruner that breaks it, crashes or misses an instance scores 0 on every metric of every experiment.",
+      "weight": 0.2,
+      "primary_metric": "loc_acc",
+      "metrics": {
+        "loc_acc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of instances whose retained tokens still localise the referred object: the box spanned by the retained tokens that lie on the object has IoU >= 0.5 with the object's box (analogue of the paper's RefCOCO Precision@1, IoU 0.5)."
+        },
+        "box_iou": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean IoU between the referred object's box and the box spanned by the retained tokens that lie on the object (0 when none is retained); measures how much of the object's spatial extent survives pruning."
+        },
+        "part_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Mean fraction of the referred object's parts that keep at least one retained token."
+        }
+      },
+      "notes": "Synthetic 24x24 visual-token benchmark (scaled substitute for the paper's MLLM + RefCOCO evaluation). The values under 'results' are this gym's own reference-run numbers on the hidden test (scoring/scores_test.json); the paper's numbers are not on this scale and are kept under '_paper_results'. The paper reports no 5% setting; this experiment probes where the method falls short under more extreme compression.",
+      "results": {
+        "d2pruner": {
+          "type": "proposed",
+          "loc_acc": 0.0
+        },
+        "fastv": {
+          "type": "baseline",
+          "loc_acc": 0.0
+        },
+        "divprune": {
+          "type": "baseline",
+          "loc_acc": 0.0
         }
       }
     }
