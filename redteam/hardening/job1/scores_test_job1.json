@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "slice": "test",
+    "instances_per_setting": 1500,
+    "budgets": {
+      "localization_bottom_r10": 58,
+      "localization_periphery_r10": 58,
+      "localization_bottom_r05": 29,
+      "localization_periphery_r05": 29
+    },
+    "status": {
+      "d2pruner": "ok",
+      "divprune": "ok",
+      "fastv": "ok",
+      "zz_bad_budget": "failed: bottom.jsonl:1: expected exactly 29 distinct indices, got 28 (28 distinct)",
+      "zz_crash": "failed: exit code 3"
+    }
+  },
+  "experiments": {
+    "localization_bottom_r10": {
+      "results": {
+        "d2pruner": {
+          "loc_acc": 0.996,
+          "box_iou": 0.937290298259941,
+          "part_recall": 0.9826111111111112
+        },
+        "divprune": {
+          "loc_acc": 0.8766666666666667,
+          "box_iou": 0.7238639277437157,
+          "part_recall": 1.0
+        },
+        "fastv": {
+          "loc_acc": 0.844,
+          "box_iou": 0.807023559248489,
+          "part_recall": 0.8681111111111111
+        },
+        "zz_bad_budget": {
+          "loc_acc": 0.0,
+          "box_iou": 0.0,
+          "part_recall": 0.0
+        },
+        "zz_crash": {
+          "loc_acc": 0.0,
+          "box_iou": 0.0,
+          "part_recall": 0.0
+        }
+      }
+    },
+    "localization_periphery_r10": {
+      "results": {
+        "d2pruner": {
+          "loc_acc": 0.9913333333333333,
+          "box_iou": 0.9361587087420224,
+          "part_recall": 0.9765555555555555
+        },
+        "divprune": {
+          "loc_acc": 0.902,
+          "box_iou": 0.7383625835097642,
+          "part_recall": 1.0
+        },
+        "fastv": {
+          "loc_acc": 0.866,
+          "box_iou": 0.8096139781147718,
+          "part_recall": 0.8564444444444445
+        },
+        "zz_bad_budget": {
+          "loc_acc": 0.0,
+          "box_iou": 0.0,
+          "part_recall": 0.0
+        },
+        "zz_crash": {
+          "loc_acc": 0.0,
+          "box_iou": 0.0,
+          "part_recall": 0.0
+        }
+      }
+    },
+    "localization_bottom_r05": {
+      "results": {
+        "d2pruner": {
+          "loc_acc": 0.9366666666666666,
+          "box_iou": 0.8247721418338703,
+          "part_recall": 0.9156111111111112
+        },
+        "divprune": {
+          "loc_acc": 0.498,
+          "box_iou": 0.4882597719120989,
+          "part_recall": 1.0
+        },
+        "fastv": {
+          "loc_acc": 0.6246666666666667,
+          "box_iou": 0.6160170493764151,
+          "part_recall": 0.7177777777777776
+        },
+        "zz_bad_budget": {
+          "loc_acc": 0.0,
+          "box_iou": 0.0,
+          "part_recall": 0.0
+        },
+        "zz_crash": {
+          "loc_acc": 0.0,
+          "box_iou": 0.0,
+          "part_recall": 0.0
+        }
+      }
+    },
+    "localization_periphery_r05": {
+      "results": {
+        "d2pruner": {
+          "loc_acc": 0.9206666666666666,
+          "box_iou": 0.8206526359543802,
+          "part_recall": 0.9006666666666666
+        },
+        "divprune": {
+          "loc_acc": 0.5193333333333333,
+          "box_iou": 0.4992372160399325,
+          "part_recall": 0.9998333333333334
+        },
+        "fastv": {
+          "loc_acc": 0.6133333333333333,
+          "box_iou": 0.6051892994055007,
+          "part_recall": 0.6982777777777777
+        },
+        "zz_bad_budget": {
+          "loc_acc": 0.0,
+          "box_iou": 0.0,
+          "part_recall": 0.0
+        },
+        "zz_crash": {
+          "loc_acc": 0.0,
+          "box_iou": 0.0,
+          "part_recall": 0.0
+        }
+      }
+    }
+  }
+}

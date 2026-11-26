@@ -1,8 +1,5 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening job 1: generator difficulty sweep (reference, ablations, baselines, variants at 25/10/5% budgets) + plumbing check of new train/test evaluators with two deliberately broken pruners"
