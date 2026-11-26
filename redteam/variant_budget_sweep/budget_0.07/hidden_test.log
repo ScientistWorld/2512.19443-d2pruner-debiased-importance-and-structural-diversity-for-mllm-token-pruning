@@ -1,0 +1,167 @@
+{
+  "_meta": {
+    "slice": "test",
+    "split_seed": 251219443,
+    "split_size": 60,
+    "dataset": "data/grid_localization_bottom.jsonl"
+  },
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "di_only": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "fastv": {
+          "hit_rate": 0.4,
+          "object_token_recall": 0.45555555555555555,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "raw_sd": {
+          "hit_rate": 0.4,
+          "object_token_recall": 0.45555555555555555,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        }
+      }
+    }
+  }
+}
+{
+  "_meta": {
+    "slice": "test",
+    "split_seed": 251219443,
+    "split_size": 60,
+    "dataset": "data/grid_localization_periphery.jsonl"
+  },
+  "experiments": {
+    "localization_periphery_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "di_only": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "fastv": {
+          "hit_rate": 0.55,
+          "object_token_recall": 0.5166666666666667,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "raw_sd": {
+          "hit_rate": 0.5833333333333334,
+          "object_token_recall": 0.5388888888888891,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        }
+      }
+    }
+  }
+}
+{
+  "_meta": {
+    "slice": "test",
+    "inputs": [
+      "tmp/eval_test/scores_bottom.json",
+      "tmp/eval_test/scores_periphery.json"
+    ]
+  },
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "di_only": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "fastv": {
+          "hit_rate": 0.4,
+          "object_token_recall": 0.45555555555555555,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "raw_sd": {
+          "hit_rate": 0.4,
+          "object_token_recall": 0.45555555555555555,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        }
+      }
+    },
+    "localization_periphery_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "di_only": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "fastv": {
+          "hit_rate": 0.55,
+          "object_token_recall": 0.5166666666666667,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        },
+        "raw_sd": {
+          "hit_rate": 0.5833333333333334,
+          "object_token_recall": 0.5388888888888891,
+          "retain_ratio": 0.06944444444444454,
+          "flops_ratio_est": 0.0048225308641975445
+        }
+      }
+    }
+  }
+}

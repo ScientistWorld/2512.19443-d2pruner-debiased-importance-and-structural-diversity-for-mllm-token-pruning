@@ -1,0 +1,2 @@
+run: method_crashed   hidden-test exit code: 1
+  NO scoring/scores_test.json after the hidden test -> nothing for the rank to read

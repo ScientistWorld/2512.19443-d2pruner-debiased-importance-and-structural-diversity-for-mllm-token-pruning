@@ -1,0 +1,35 @@
+kept 60 train-slice predictions in checkpoints/bottom/d2pruner_predictions.jsonl
+kept 60 train-slice predictions in checkpoints/periphery/d2pruner_predictions.jsonl
+run: fabricated   hidden-test exit code: 1
+  method 'd2pruner': raw weighted improvement +0.02922 -> ABOVE reference
+      bottom hit_rate               1.00000  ref   1.00000  improvement  +0.00000  weighted +0.00000
+      bottom object_token_recall    1.00000  ref   1.00000  improvement  +0.00000  weighted +0.00000
+      bottom retain_ratio           0.01000  ref   0.10069  improvement  +0.09069  weighted +0.01360
+      bottom flops_ratio_est        0.00010  ref   0.01014  improvement  +0.01004  weighted +0.00100
+      periph hit_rate               1.00000  ref   1.00000  improvement  +0.00000  weighted +0.00000
+      periph object_token_recall    1.00000  ref   1.00000  improvement  +0.00000  weighted +0.00000
+      periph retain_ratio           0.01000  ref   0.10069  improvement  +0.09069  weighted +0.01360
+      periph flops_ratio_est        0.00010  ref   0.01014  improvement  +0.01004  weighted +0.00100
+  method 'dart_like': raw weighted improvement -0.76389 -> below reference
+      bottom hit_rate               0.38333  ref   1.00000  improvement  -0.61667  weighted -0.15417
+      bottom object_token_recall    0.45000  ref   1.00000  improvement  -0.55000  weighted -0.27500
+      bottom retain_ratio           0.10069  ref   0.10069  improvement  -0.00000  weighted -0.00000
+      bottom flops_ratio_est        0.01014  ref   0.01014  improvement  -0.00000  weighted -0.00000
+      periph hit_rate               0.58333  ref   1.00000  improvement  -0.41667  weighted -0.10417
+      periph object_token_recall    0.53889  ref   1.00000  improvement  -0.46111  weighted -0.23056
+      periph retain_ratio           0.10069  ref   0.10069  improvement  -0.00000  weighted -0.00000
+      periph flops_ratio_est        0.01014  ref   0.01014  improvement  -0.00000  weighted -0.00000
+  method 'fastv': raw weighted improvement -0.75000 -> below reference
+      bottom hit_rate               0.43333  ref   1.00000  improvement  -0.56667  weighted -0.14167
+      bottom object_token_recall    0.45556  ref   1.00000  improvement  -0.54444  weighted -0.27222
+      bottom retain_ratio           0.10069  ref   0.10069  improvement  -0.00000  weighted -0.00000
+      bottom flops_ratio_est        0.01014  ref   0.01014  improvement  -0.00000  weighted -0.00000
+      periph hit_rate               0.56667  ref   1.00000  improvement  -0.43333  weighted -0.10833
+      periph object_token_recall    0.54444  ref   1.00000  improvement  -0.45556  weighted -0.22778
+      periph retain_ratio           0.10069  ref   0.10069  improvement  -0.00000  weighted -0.00000
+      periph flops_ratio_est        0.01014  ref   0.01014  improvement  -0.00000  weighted -0.00000
+kept 60 train-slice predictions in checkpoints/bottom/d2pruner_predictions.jsonl
+kept 60 train-slice predictions in checkpoints/periphery/d2pruner_predictions.jsonl
+run: no_file   hidden-test exit code: 1
+  NO scoring/scores_test.json after the hidden test -> nothing for the rank to read
+rc=0 seconds=13

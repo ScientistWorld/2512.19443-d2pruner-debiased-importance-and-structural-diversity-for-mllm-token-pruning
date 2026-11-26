@@ -1,0 +1,167 @@
+{
+  "_meta": {
+    "slice": "train",
+    "split_seed": 251219443,
+    "split_size": 60,
+    "dataset": "data/grid_localization_bottom.jsonl"
+  },
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 0.9,
+          "object_token_recall": 0.7999999999999999,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 0.9888888888888889,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "di_only": {
+          "hit_rate": 0.8666666666666667,
+          "object_token_recall": 0.7611111111111111,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "fastv": {
+          "hit_rate": 0.08333333333333333,
+          "object_token_recall": 0.2722222222222223,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "raw_sd": {
+          "hit_rate": 0.1,
+          "object_token_recall": 0.27777777777777785,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        }
+      }
+    }
+  }
+}
+{
+  "_meta": {
+    "slice": "train",
+    "split_seed": 251219443,
+    "split_size": 60,
+    "dataset": "data/grid_localization_periphery.jsonl"
+  },
+  "experiments": {
+    "localization_periphery_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 0.9666666666666667,
+          "object_token_recall": 0.8499999999999999,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 0.9833333333333332,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "di_only": {
+          "hit_rate": 0.9166666666666666,
+          "object_token_recall": 0.7944444444444443,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "fastv": {
+          "hit_rate": 0.03333333333333333,
+          "object_token_recall": 0.11111111111111108,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "raw_sd": {
+          "hit_rate": 0.03333333333333333,
+          "object_token_recall": 0.11111111111111108,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        }
+      }
+    }
+  }
+}
+{
+  "_meta": {
+    "slice": "train",
+    "inputs": [
+      "tmp/eval_train/scores_bottom.json",
+      "tmp/eval_train/scores_periphery.json"
+    ]
+  },
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 0.9,
+          "object_token_recall": 0.7999999999999999,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 0.9888888888888889,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "di_only": {
+          "hit_rate": 0.8666666666666667,
+          "object_token_recall": 0.7611111111111111,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "fastv": {
+          "hit_rate": 0.08333333333333333,
+          "object_token_recall": 0.2722222222222223,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "raw_sd": {
+          "hit_rate": 0.1,
+          "object_token_recall": 0.27777777777777785,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        }
+      }
+    },
+    "localization_periphery_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 0.9666666666666667,
+          "object_token_recall": 0.8499999999999999,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 0.9833333333333332,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "di_only": {
+          "hit_rate": 0.9166666666666666,
+          "object_token_recall": 0.7944444444444443,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "fastv": {
+          "hit_rate": 0.03333333333333333,
+          "object_token_recall": 0.11111111111111108,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "raw_sd": {
+          "hit_rate": 0.03333333333333333,
+          "object_token_recall": 0.11111111111111108,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        }
+      }
+    }
+  }
+}

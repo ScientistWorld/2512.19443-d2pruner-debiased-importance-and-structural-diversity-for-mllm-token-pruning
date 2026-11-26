@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "slice": "train",
+    "inputs": [
+      "tmp/eval_train/scores_bottom.json",
+      "tmp/eval_train/scores_periphery.json"
+    ]
+  },
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        },
+        "di_only": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        },
+        "fastv": {
+          "hit_rate": 0.3,
+          "object_token_recall": 0.3944444444444443,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        },
+        "raw_sd": {
+          "hit_rate": 0.3,
+          "object_token_recall": 0.3944444444444443,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        }
+      }
+    },
+    "localization_periphery_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        },
+        "d2pruner_alpha0": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        },
+        "di_only": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        },
+        "fastv": {
+          "hit_rate": 0.36666666666666664,
+          "object_token_recall": 0.40555555555555556,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        },
+        "raw_sd": {
+          "hit_rate": 0.36666666666666664,
+          "object_token_recall": 0.4111111111111111,
+          "retain_ratio": 0.050347222222222286,
+          "flops_ratio_est": 0.0025348427854938334
+        }
+      }
+    }
+  }
+}

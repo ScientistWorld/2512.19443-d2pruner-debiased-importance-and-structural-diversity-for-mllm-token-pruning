@@ -1,0 +1,3 @@
+kept 55/120 rows of data/grid_localization_bottom.jsonl
+kept 60/120 rows of data/grid_localization_periphery.jsonl
+budget=0.01 rows_ok=1

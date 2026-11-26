@@ -1,0 +1,216 @@
+{
+  "hidden_test_rc": "0",
+  "scores_file_present": true,
+  "methods": {
+    "d2pruner": {
+      "raw_weighted_improvement": 0.0,
+      "missing": [],
+      "rows": [
+        {
+          "experiment": "localization_retain10",
+          "metric": "hit_rate",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "object_token_recall",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "retain_ratio",
+          "value": 0.10069444444444457,
+          "reference": 0.10069444444444457,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "flops_ratio_est",
+          "value": 0.010139371141975334,
+          "reference": 0.010139371141975334,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "hit_rate",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "object_token_recall",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "retain_ratio",
+          "value": 0.10069444444444457,
+          "reference": 0.10069444444444457,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "flops_ratio_est",
+          "value": 0.010139371141975334,
+          "reference": 0.010139371141975334,
+          "improvement": -0.0,
+          "weighted": -0.0
+        }
+      ]
+    },
+    "dart_like": {
+      "raw_weighted_improvement": -0.005555555555555536,
+      "missing": [],
+      "rows": [
+        {
+          "experiment": "localization_retain10",
+          "metric": "hit_rate",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "object_token_recall",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "retain_ratio",
+          "value": 0.10069444444444457,
+          "reference": 0.10069444444444457,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "flops_ratio_est",
+          "value": 0.010139371141975334,
+          "reference": 0.010139371141975334,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "hit_rate",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "object_token_recall",
+          "value": 0.9888888888888889,
+          "reference": 1.0,
+          "improvement": -0.011111111111111072,
+          "weighted": -0.005555555555555536
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "retain_ratio",
+          "value": 0.10069444444444457,
+          "reference": 0.10069444444444457,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "flops_ratio_est",
+          "value": 0.010139371141975334,
+          "reference": 0.010139371141975334,
+          "improvement": -0.0,
+          "weighted": -0.0
+        }
+      ]
+    },
+    "fastv": {
+      "raw_weighted_improvement": 0.0,
+      "missing": [],
+      "rows": [
+        {
+          "experiment": "localization_retain10",
+          "metric": "hit_rate",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "object_token_recall",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "retain_ratio",
+          "value": 0.10069444444444457,
+          "reference": 0.10069444444444457,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_retain10",
+          "metric": "flops_ratio_est",
+          "value": 0.010139371141975334,
+          "reference": 0.010139371141975334,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "hit_rate",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "object_token_recall",
+          "value": 1.0,
+          "reference": 1.0,
+          "improvement": 0.0,
+          "weighted": 0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "retain_ratio",
+          "value": 0.10069444444444457,
+          "reference": 0.10069444444444457,
+          "improvement": -0.0,
+          "weighted": -0.0
+        },
+        {
+          "experiment": "localization_periphery_retain10",
+          "metric": "flops_ratio_est",
+          "value": 0.010139371141975334,
+          "reference": 0.010139371141975334,
+          "improvement": -0.0,
+          "weighted": -0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "dataset": "data/grid_localization_periphery.jsonl",
+  "mean_graph_edges_per_sample": 84.75,
+  "max_graph_edges": 147,
+  "frac_samples_d2pruner_set_equals_di_only_set": 0.008333333333333333,
+  "mean_target_tokens": 25.8,
+  "max_target_tokens": 40,
+  "budget_tokens_at_10pct": 58,
+  "mean_frac_target_tokens_in_di_top10pct": 1.0
+}

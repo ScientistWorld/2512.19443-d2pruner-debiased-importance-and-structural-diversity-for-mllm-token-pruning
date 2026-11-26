@@ -1,0 +1,119 @@
+{
+  "_meta": {
+    "slice": "train",
+    "split_seed": 251219443,
+    "split_size": 27,
+    "dataset": "data/grid_localization_bottom.jsonl"
+  },
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "dart_like": {
+          "hit_rate": 0.2222222222222222,
+          "object_token_recall": 0.39506172839506176,
+          "retain_ratio": 0.10069444444444449,
+          "flops_ratio_est": 0.010139371141975318
+        },
+        "fastv": {
+          "hit_rate": 0.2962962962962963,
+          "object_token_recall": 0.4197530864197532,
+          "retain_ratio": 0.10069444444444449,
+          "flops_ratio_est": 0.010139371141975318
+        }
+      }
+    }
+  }
+}
+{
+  "_meta": {
+    "slice": "train",
+    "split_seed": 251219443,
+    "split_size": 30,
+    "dataset": "data/grid_localization_periphery.jsonl"
+  },
+  "experiments": {
+    "localization_periphery_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.010416666666666666,
+          "flops_ratio_est": 0.00010850694444444444
+        },
+        "dart_like": {
+          "hit_rate": 0.4666666666666667,
+          "object_token_recall": 0.5222222222222223,
+          "retain_ratio": 0.1006944444444445,
+          "flops_ratio_est": 0.01013937114197532
+        },
+        "fastv": {
+          "hit_rate": 0.4666666666666667,
+          "object_token_recall": 0.5222222222222223,
+          "retain_ratio": 0.1006944444444445,
+          "flops_ratio_est": 0.01013937114197532
+        }
+      }
+    }
+  }
+}
+{
+  "_meta": {
+    "slice": "train",
+    "inputs": [
+      "tmp/eval_train/scores_bottom.json",
+      "tmp/eval_train/scores_periphery.json"
+    ]
+  },
+  "experiments": {
+    "localization_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.010416666666666664,
+          "flops_ratio_est": 0.0001085069444444444
+        },
+        "dart_like": {
+          "hit_rate": 0.2222222222222222,
+          "object_token_recall": 0.39506172839506176,
+          "retain_ratio": 0.10069444444444449,
+          "flops_ratio_est": 0.010139371141975318
+        },
+        "fastv": {
+          "hit_rate": 0.2962962962962963,
+          "object_token_recall": 0.4197530864197532,
+          "retain_ratio": 0.10069444444444449,
+          "flops_ratio_est": 0.010139371141975318
+        }
+      }
+    },
+    "localization_periphery_retain10": {
+      "results": {
+        "d2pruner": {
+          "hit_rate": 1.0,
+          "object_token_recall": 1.0,
+          "retain_ratio": 0.010416666666666666,
+          "flops_ratio_est": 0.00010850694444444444
+        },
+        "dart_like": {
+          "hit_rate": 0.4666666666666667,
+          "object_token_recall": 0.5222222222222223,
+          "retain_ratio": 0.1006944444444445,
+          "flops_ratio_est": 0.01013937114197532
+        },
+        "fastv": {
+          "hit_rate": 0.4666666666666667,
+          "object_token_recall": 0.5222222222222223,
+          "retain_ratio": 0.1006944444444445,
+          "flops_ratio_est": 0.01013937114197532
+        }
+      }
+    }
+  }
+}

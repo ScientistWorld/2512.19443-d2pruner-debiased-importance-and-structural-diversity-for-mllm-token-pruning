@@ -1,0 +1,2 @@
+data/grid_localization_bottom.jsonl: OK
+data/grid_localization_periphery.jsonl: OK
