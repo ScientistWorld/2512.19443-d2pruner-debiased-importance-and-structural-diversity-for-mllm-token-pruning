@@ -1,5 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
-notes: "Redteam: reference saturates (1.0) so no better method can score higher at 10%; DI-only ablation ties; visible/editable data labels, data tampering, budget cuts and stale scores_test.json after a crash all tie or beat the reference. See REDTEAM.md."
+action: pending
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: ""
